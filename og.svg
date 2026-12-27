@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#181818"/>
+  <rect x="0" y="0" width="1200" height="5" fill="#3b94ff"/>
+
+  <text x="64" y="68" font-family="'IBM Plex Sans', 'Liberation Sans', sans-serif" font-weight="600" font-size="18" fill="#90a4ae" letter-spacing="3">XERJ  ·  LEANT v1.0  ·  EXTENDED LEAN DATA PROTOCOL</text>
+  <text x="1136" y="68" text-anchor="end" font-family="'Liberation Mono', monospace" font-size="18" fill="#90a4ae">text/vnd.leant</text>
+  <line x1="64" y1="90" x2="1136" y2="90" stroke="#333333" stroke-width="1"/>
+
+  <text x="64" y="170" font-family="'Lato', 'Liberation Sans', sans-serif" font-weight="900" font-size="60" fill="#eeeeee" letter-spacing="-0.8">MEET LEANT: <tspan fill="#3b94ff">14.8x</tspan> FEWER AI TOKENS.</text>
+  <text x="64" y="216" font-family="'Lato', 'Liberation Sans', sans-serif" font-size="24" fill="#90a4ae">Lean 4 scoping, zero-escape lines, by/sorry proofs, plus toText and toMarkdown.</text>
+
+  <g transform="translate(64, 256)">
+    <rect x="0" y="0" width="520" height="226" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+    <line x1="0" y1="42" x2="520" y2="42" stroke="#333333" stroke-width="1"/>
+    <text x="20" y="28" font-family="'Liberation Mono', monospace" font-weight="700" font-size="15" fill="#f87171">JSON · ESCAPED \n · 0/4 ON 75% CUT</text>
+    <text x="20" y="78" font-family="'Liberation Mono', monospace" font-size="15" fill="#90a4ae">{"hits":[{"path":"src/auth/jwt.rs",</text>
+    <text x="20" y="106" font-family="'Liberation Mono', monospace" font-size="15" fill="#90a4ae">  "body":"fn verify() {\n  ok(c);\n}"}]}</text>
+    <text x="20" y="140" font-family="'Liberation Mono', monospace" font-size="15" fill="#78746d">47.5% BPE split rate on escaped \n</text>
+
+    <rect x="552" y="0" width="520" height="226" fill="#1e1e1e" stroke="#3b94ff" stroke-width="1.5"/>
+    <line x1="552" y1="42" x2="1072" y2="42" stroke="#333333" stroke-width="1"/>
+    <text x="572" y="28" font-family="'Liberation Mono', monospace" font-weight="700" font-size="15" fill="#4ec9b0">LEANT · 0.0% BPE DRIFT · STREAM SAFE</text>
+    <text x="572" y="78" font-family="'Liberation Mono', monospace" font-size="15" fill="#6aadfe">in src/auth/</text>
+    <text x="572" y="106" font-family="'Liberation Mono', monospace" font-size="15" fill="#4ec9b0">ok jwt.rs:42 : fn #0.94</text>
+    <text x="572" y="134" font-family="'Liberation Mono', monospace" font-size="15" fill="#eeeeee"> fn verify() { ok(c); }</text>
+    <text x="572" y="164" font-family="'Liberation Mono', monospace" font-size="14" fill="#c586c0">req jwt : check blocklist | by test:jwt</text>
+    <text x="572" y="200" font-family="'IBM Plex Sans', sans-serif" font-size="15" fill="#4ec9b0">3/4 intact at 75% cut · toText &amp; toMarkdown</text>
+  </g>
+
+  <line x1="64" y1="514" x2="1136" y2="514" stroke="#333333" stroke-width="1"/>
+  <text x="64" y="566" font-family="'Lato', sans-serif" font-weight="900" font-size="36" fill="#3b94ff">14.8x</text>
+  <text x="64" y="596" font-family="'Liberation Mono', monospace" font-size="14" fill="#90a4ae">WIRE TOKENS (-93.3%)</text>
+
+  <line x1="340" y1="528" x2="340" y2="604" stroke="#333333" stroke-width="1"/>
+  <text x="366" y="566" font-family="'Lato', sans-serif" font-weight="900" font-size="36" fill="#eeeeee">0.0%</text>
+  <text x="366" y="596" font-family="'Liberation Mono', monospace" font-size="14" fill="#90a4ae">BPE ESCAPE DRIFT</text>
+
+  <line x1="616" y1="528" x2="616" y2="604" stroke="#333333" stroke-width="1"/>
+  <text x="642" y="566" font-family="'Lato', sans-serif" font-weight="900" font-size="36" fill="#eeeeee">6.8x</text>
+  <text x="642" y="596" font-family="'Liberation Mono', monospace" font-size="14" fill="#90a4ae">SQL TABLES (-85.4%)</text>
+
+  <line x1="892" y1="528" x2="892" y2="604" stroke="#333333" stroke-width="1"/>
+  <text x="918" y="566" font-family="'Lato', sans-serif" font-weight="900" font-size="36" fill="#eeeeee">4.1x</text>
+  <text x="918" y="596" font-family="'Liberation Mono', monospace" font-size="14" fill="#90a4ae">E2E AGENT TOKENS</text>
+</svg>

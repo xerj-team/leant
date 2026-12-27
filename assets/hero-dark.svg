@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="548" viewBox="0 0 1200 548" fill="none">
+  <rect width="1200" height="548" fill="#181818" stroke="#333333" stroke-width="1"/>
+  <rect x="0" y="0" width="1200" height="4" fill="#3b94ff"/>
+
+  <text x="48" y="42" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="13" fill="#9eb0bc" letter-spacing="2.2">XERJ · LEANT v1.0 · EXTENDED LEAN DATA &amp; PROOF PROTOCOL</text>
+  <g transform="translate(970, 22) scale(0.032)">
+    <path d="M1517.43 741.036V213.551L1408.86 454.997C1408.84 455.039 1408.83 455.083 1408.81 455.125L1274.87 743.167C1273.07 747.025 1269.21 749.498 1264.96 749.509L1260.49 749.52C1256.21 749.53 1252.31 747.042 1250.51 743.153L1117.49 455.15L1003.5 211.702V738.556C1003.5 744.611 998.589 749.52 992.536 749.52H256.961C250.908 749.52 246.001 744.611 246 738.556V159.964C246 153.909 250.907 149 256.961 149C263.014 149 267.921 153.909 267.921 159.964V727.592H981.576V461.464H624.75C618.697 461.464 613.79 456.555 613.79 450.5C613.79 444.445 618.697 439.536 624.75 439.536H981.576V173.411H624.75C618.697 173.411 613.79 168.502 613.79 162.448C613.79 156.393 618.697 151.484 624.75 151.484H992.536L993.328 151.513C997.264 151.797 1000.77 154.185 1002.46 157.797L1134.38 439.536H1391.78L1518.39 157.951C1520.16 154.015 1524.07 151.484 1528.39 151.484H1530.82C1534.15 151.484 1537.29 152.993 1539.37 155.585L1985.08 710.904V159.964C1985.08 153.909 1989.99 149 1996.04 149C2002.09 149 2007 153.909 2007 159.964V739.041C2007 745.096 2002.09 750.005 1996.04 750.005H1993.6C1990.28 750.005 1987.14 748.496 1985.06 745.904L1539.35 190.581V741.036C1539.35 747.091 1534.44 752 1528.39 752C1522.33 752 1517.43 747.091 1517.43 741.036ZM1262.72 717.296L1381.68 461.464H1144.55L1262.72 717.296Z" fill="#eeeeee"/>
+  </g>
+  <text x="1152" y="42" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9eb0bc">text/vnd.leant</text>
+  <line x1="48" y1="60" x2="1152" y2="60" stroke="#333333" stroke-width="1"/>
+
+  <text x="48" y="108" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="42" fill="#eeeeee" letter-spacing="-0.6">MEET LEANT: UP TO <tspan fill="#3b94ff">14.8x</tspan> FEWER AI TOKENS.</text>
+  <text x="48" y="140" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="400" font-size="18" fill="#9eb0bc">Line-based AI wire protocol replacing JSON, XML, and CSV bloat with Lean 4 scoping, by / sorry checks, toText &amp; toMarkdown.</text>
+
+  <g transform="translate(48, 168)">
+    <rect x="0" y="0" width="534" height="224" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+    <rect x="0" y="0" width="534" height="38" fill="#141414"/>
+    <line x1="0" y1="38" x2="534" y2="38" stroke="#333333" stroke-width="1"/>
+    <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#f87171">JSON WIRE · 1,376 B · 395 estTok · 4 \n ESCAPES</text>
+    <text x="16" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9eb0bc">{"hits": [{"path": "src/auth/jwt.rs",</text>
+    <text x="16" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9eb0bc">  "lines": [42, 43], "kind": "fn", "score": 0.94,</text>
+    <text x="16" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9eb0bc">  "body": "pub fn verify() {\n  ok(c);\n}"</text>
+    <text x="16" y="140" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#9eb0bc">}, ...]}, 3 more escaped objects ...</text>
+    <rect x="16" y="168" width="502" height="36" fill="#3b1d1d"/>
+    <text x="28" y="191" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#f87171">47.5% BPE identifier splits on \n · 0 / 4 intact on 75% cut</text>
+
+    <rect x="570" y="0" width="534" height="224" fill="#1e1e1e" stroke="#3b94ff" stroke-width="1.5"/>
+    <rect x="570" y="0" width="534" height="38" fill="#141414"/>
+    <line x1="570" y1="38" x2="1104" y2="38" stroke="#333333" stroke-width="1"/>
+    <text x="586" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#4ec9b0">LEANT v1.0 · 817 B · 196 estTok (-50.4%) · 0 ESCAPES</text>
+    <text x="586" y="66" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="13" fill="#6aadfe">ctx src/auth/ : JWT EdDSA signature check</text>
+    <text x="586" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="13" fill="#7dd3fc">in src/auth/</text>
+    <text x="586" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="13" fill="#4ec9b0">ok jwt.rs:42,43 : fn #0.94</text>
+    <text x="586" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#eeeeee"> pub fn verify() { ok(c); }</text>
+    <text x="586" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="12" fill="#c586c0">req jwt_valid : check jti blocklist | by test:jwt</text>
+    <rect x="586" y="168" width="502" height="36" fill="#16332c"/>
+    <text x="598" y="191" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#4ec9b0">0.0% BPE split rate · 3 / 4 intact on 75% midstream cut</text>
+  </g>
+
+  <line x1="48" y1="422" x2="1152" y2="422" stroke="#333333" stroke-width="1"/>
+  <text x="48" y="468" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="34" fill="#3b94ff">14.8x</text>
+  <text x="48" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="12" fill="#eeeeee">WIRE TOKENS (-93.3%)</text>
+  <text x="48" y="514" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9eb0bc">13,350 to 901 o200k tokens</text>
+
+  <line x1="324" y1="436" x2="324" y2="518" stroke="#333333" stroke-width="1"/>
+  <text x="348" y="468" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="34" fill="#4ec9b0">6.8x</text>
+  <text x="348" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="12" fill="#eeeeee">SQL TABLES (-85.4%)</text>
+  <text x="348" y="514" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9eb0bc">68 vs 465 JSON / 134 TOON / 88 TSV</text>
+
+  <line x1="600" y1="436" x2="600" y2="518" stroke="#333333" stroke-width="1"/>
+  <text x="624" y="468" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="34" fill="#eeeeee">0.0%</text>
+  <text x="624" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="12" fill="#eeeeee">BPE ESCAPE DRIFT</text>
+  <text x="624" y="514" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9eb0bc">0/61 splits vs 47.5% on JSON \n</text>
+
+  <line x1="876" y1="436" x2="876" y2="518" stroke="#333333" stroke-width="1"/>
+  <text x="900" y="468" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="34" fill="#4ec9b0">4.1x</text>
+  <text x="900" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="12" fill="#eeeeee">E2E AGENT TOKENS (-75.6%)</text>
+  <text x="900" y="514" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9eb0bc">+152.7% solves/min in rflx v4.7.0</text>
+</svg>

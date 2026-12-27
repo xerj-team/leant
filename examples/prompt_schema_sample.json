@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "description": "Search workspace symbols and source files with optional regex and scope filters",
+  "required": ["query", "scope"],
+  "properties": {
+    "query": {
+      "type": "string",
+      "description": "Symbol, identifier, or semantic query string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["code", "tests", "docs", "all"],
+      "default": "code",
+      "description": "Corpus slice to search"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 8,
+      "description": "Maximum records returned in batch"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["leant", "json"],
+      "default": "leant",
+      "description": "Wire encoding returned in content[0].text"
+    }
+  }
+}

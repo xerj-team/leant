@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serialization Playground | LeanT</title>
+<meta name="description" content="Pick an example payload or edit your own JSON, CSV, or Schema data on the left and switch between LeanT notation, deterministic Human Text, Markdown, or JSON on the right.">
+<link rel="canonical" href="https://leant.org/playground">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XERJ · LEANT">
+<meta property="og:title" content="Serialization Playground | LeanT">
+<meta property="og:description" content="Interactive LeanT serialization workbench: convert JSON or CSV into compact LeanT notation and switch seamlessly to Human Text or Markdown.">
+<meta property="og:url" content="https://leant.org/playground">
+<meta property="og:image" content="https://leant.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Serialization Playground | LeanT">
+<meta name="twitter:description" content="Serialize JSON or CSV into LeanT notation and switch seamlessly to deterministic Human Text or Markdown.">
+<meta name="twitter:image" content="https://leant.org/og-twitter.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a href="/" class="brand">LEAN<span class="acc">T</span></a>
+  <span class="nav-links">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/benchmarks" data-nav="benchmarks">Benchmarks</a>
+    <a href="/playground" data-nav="playground">Playground</a>
+    <a href="/sdks" data-nav="sdks">SDKs</a>
+    <a href="/examples" data-nav="examples">Examples</a>
+    <a href="/spec" data-nav="spec">Spec</a>
+  </span>
+  <span class="spacer"></span>
+  <span class="nav-right">
+    <a class="nav-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)"><img src="/lean-logo.svg" alt="Lean™" class="lean-logo-nav" width="54" height="20"></a>
+    <a class="nav-stars" href="https://github.com/xerj-team/leant" target="_blank" rel="noopener" aria-label="LeanT on GitHub"><svg class="gh-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="nav-star-sep" aria-hidden="true"><svg class="star-ico" viewBox="0 0 16 16" width="11" height="11"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></span><span class="nav-stars-n" data-gh-stars="0">0</span></a>
+    <span class="theme-switch" aria-label="Theme">
+      <button type="button" data-theme="day">Day</button><span>&middot;</span><button type="button" data-theme="night">Night</button>
+    </span>
+  </span>
+</nav>
+
+<main>
+  <section>
+    <h1 class="page-title">SERIALIZATION <span class="accent">PLAYGROUND</span></h1>
+    <p class="muted-copy">
+      Pick a data example or edit freely on the left to serialize into compact <strong>LeanT Notation</strong>, then click the switch on the right to view deterministic <strong>Human Text</strong>, <strong>Markdown</strong>, or decoded JSON.
+    </p>
+
+    <div class="pg-toolbar">
+      <div class="tab-bar" role="tablist" aria-label="Data Examples">
+        <button class="tab-btn active" type="button" data-sample="config">1. App Config (JSON)</button>
+        <button class="tab-btn" type="button" data-sample="users">2. User Table (JSON)</button>
+        <button class="tab-btn" type="button" data-sample="code">3. Code Search (JSON)</button>
+        <button class="tab-btn" type="button" data-sample="csv">4. Server Metrics (CSV)</button>
+        <button class="tab-btn" type="button" data-sample="schema">5. Tool Schema</button>
+        <button class="tab-btn" type="button" data-sample="leant">6. LeanT Wire Input</button>
+      </div>
+      <div class="pg-actions">
+        <button class="copy-btn" id="btnReset" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="pg-grid">
+      <div class="pg-box">
+        <div class="pg-box-hdr">
+          <strong id="pgInTitle">Source Data (JSON)</strong>
+          <span id="pgInStat">0 B</span>
+        </div>
+        <div class="pg-editor-wrap" id="pgEditorWrap">
+          <div class="pg-layers">
+            <pre class="pg-hi" id="pgInPre" aria-hidden="true"></pre>
+            <textarea class="pg-ta" id="pgIn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Editable input data"></textarea>
+          </div>
+        </div>
+        <div class="pg-err-bar" id="pgErrBar" role="alert"></div>
+      </div>
+
+      <div class="pg-box">
+        <div class="pg-box-hdr">
+          <div class="seg-switch" role="tablist" aria-label="Serialization View">
+            <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-view="wire">LeanT</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view="text">Human Text</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view="md">Markdown</button>
+            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view="json">JSON</button>
+          </div>
+          <span>
+            <span id="pgOutStat" class="delta-ok" style="margin-right: 10px;">0 B</span>
+            <button class="copy-btn" id="btnCopyOut" type="button">Copy</button>
+          </span>
+        </div>
+        <div class="code-note" id="pgViewNote">
+          Compact AI wire notation: unescaped lines, repeated keys removed, same data structure.
+        </div>
+        <pre class="pg-preview" id="pgOutWrap" style="height: 318px;"><code id="pgOutHighlighted" class="language-leant"></code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span><strong>XERJ &middot; LEANT</strong> &middot; Serialization Playground &middot; Apache-2.0</span>
+      <a class="foot-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <span>Built on</span>
+        <img src="/lean-logo.svg" alt="Lean™" class="lean-logo-sm" width="54" height="20">
+      </a>
+    </div>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/sdks">SDKs</a>
+      <a href="/examples">Examples</a>
+      <a href="/spec">Spec</a>
+      <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>
+      <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/leant-ui.js"></script>
+<script type="module">
+import {
+  decode, fromJson, toJson, toText, toMarkdown, fromJsonl, fromCsv, fromTsv, fromYamlSimple,
+  fromXmlSimple, schemaToLeantPrompt, estimateTokens,
+} from "/sdk/js/src/index.mjs";
+
+const SAMPLES = {
+  config: {
+    mode: "json",
+    label: "Source Data (JSON)",
+    text: JSON.stringify({
+      service: "billing-api",
+      environment: "production",
+      limits: { rpm: 1200, burst: 50, timeout_ms: 4000 },
+      features: ["eddsa_jwt", "rate_limit", "audit_log"]
+    }, null, 2)
+  },
+  users: {
+    mode: "json",
+    label: "Source Data (JSON List)",
+    text: JSON.stringify({
+      users: [
+        { id: "u_1", name: "Alice", role: "admin", plan: "pro", region: "us-east" },
+        { id: "u_2", name: "Bob", role: "member", plan: "pro", region: "us-east" },
+        { id: "u_3", name: "Carol", role: "member", plan: "pro", region: "us-east" },
+        { id: "u_4", name: "Dave", role: "member", plan: "pro", region: "eu-west" },
+        { id: "u_5", name: "Eve", role: "viewer", plan: "free", region: "eu-west" },
+        { id: "u_6", name: "Frank", role: "member", plan: "pro", region: "eu-west" }
+      ]
+    }, null, 2)
+  },
+  code: {
+    mode: "json",
+    label: "Source Data (Code Search JSON)",
+    text: JSON.stringify({
+      query: "apply_tax",
+      ctx: { "billing/": "Checkout tax and coupon rules" },
+      hits: [
+        { path: "billing/tax.py", lines: [12, 13], score: 0.96, body: "def apply_tax(subtotal, rate):\n    return round(subtotal * (1 + rate), 2)" },
+        { path: "billing/coupon.py", lines: [8], score: 0.88, body: "def apply_coupon(amount, pct):\n    return round(amount * (100 - pct) / 100, 2)" }
+      ]
+    }, null, 2)
+  },
+  csv: {
+    mode: "csv",
+    label: "Source Data (CSV Table)",
+    text: [
+      "id,region,status,p99_ms,rps",
+      "svc_1,us-east-1,healthy,14,1200",
+      "svc_2,us-east-1,healthy,17,1315",
+      "svc_3,us-east-1,healthy,20,1430",
+      "svc_4,eu-central-1,degraded,42,980",
+      "svc_5,eu-central-1,healthy,19,1410",
+      "svc_6,eu-central-1,healthy,21,1520"
+    ].join("\n")
+  },
+  schema: {
+    mode: "schema",
+    label: "Source Data (JSON Tool Schema)",
+    text: JSON.stringify({
+      name: "search_docs",
+      parameters: {
+        type: "object",
+        description: "Find documentation pages by keyword",
+        required: ["query"],
+        properties: {
+          query: { type: "string", description: "Keywords to search" },
+          section: { type: "string", enum: ["api", "guides", "sdk"], default: "guides" },
+          limit: { type: "integer", default: 5, description: "Max pages returned" }
+        }
+      }
+    }, null, 2)
+  },
+  leant: {
+    mode: "leant",
+    label: "Source Data (Raw LeanT Notation)",
+    text: [
+      "ctx billing/ : Tax and coupon helpers",
+      "in billing/",
+      "ok tax.py:12,13 : fn #0.96",
+      " def apply_tax(subtotal, rate):",
+      "     return round(subtotal * (1 + rate), 2)",
+      "pitfall Never round currency with binary float truncation",
+      "req tax_non_negative : tax stays >= 0 | by test:tax_rounding",
+      "flow currency_fx : eur_to_usd -> round_cents | sorry"
+    ].join("\n")
+  }
+};
+
+const VIEW_NOTES = {
+  wire: "Compact AI wire notation: unescaped lines, repeated keys removed, same data structure.",
+  text: "Human-readable serialization via toText(): deterministic plain English at zero LLM cost.",
+  md: "Structured Markdown via toMarkdown(): GFM tables, fenced code blocks, and audit checklists.",
+  json: "Structured JSON decoded back from LeanT wire via toJson()."
+};
+
+let activeSample = "config";
+let inputMode = "json";
+let viewMode = "wire";
+let lastOut = "";
+
+const pgIn = document.getElementById("pgIn");
+const pgInPre = document.getElementById("pgInPre");
+const pgEditorWrap = document.getElementById("pgEditorWrap");
+const pgErrBar = document.getElementById("pgErrBar");
+const pgOutWrap = document.getElementById("pgOutWrap");
+const pgOutCode = document.getElementById("pgOutHighlighted");
+
+function detectInputKind(src) {
+  const s = String(src || "").trim();
+  if (!s) return "empty";
+  if (s[0] === "{" || s[0] === "[") return inputMode === "schema" ? "schema" : "json";
+  if (s[0] === "<") return "xml";
+  if (/^(ctx|in|ok|sum|cols|no|weak|mode|pitfall|req|inv|flow|#)\b/m.test(s.split("\n")[0])) return "leant";
+  if (/^\s*-\s+\w+:/.test(s)) return "yaml";
+  const lines = s.split(/\r?\n/).filter(Boolean);
+  if (lines.length >= 2) {
+    if (lines[0].includes("\t")) return "tsv";
+    if (lines[0].includes(",")) return "csv";
+    if (lines[0].trim().startsWith("{")) return "jsonl";
+  }
+  return inputMode;
+}
+
+function serialize(src) {
+  const kind = detectInputKind(src);
+  if (kind === "empty") return { err: "Paste JSON, CSV, Schema, or LeanT text on the left.", wire: "", kind: "json" };
+  try {
+    if (kind === "json" || kind === "schema") {
+      const parsed = JSON.parse(src);
+      const schemaRoot = parsed?.parameters?.properties ? parsed.parameters : (parsed?.properties && parsed?.type === "object" ? parsed : null);
+      if (schemaRoot && (inputMode === "schema" || parsed?.parameters?.properties)) {
+        return { err: "", wire: schemaToLeantPrompt(schemaRoot, parsed.name || "tool"), kind: "json", srcLabel: "Source Data (JSON Tool Schema)" };
+      }
+      return { err: "", wire: fromJson(parsed), kind: "json", srcLabel: "Source Data (JSON)" };
+    }
+    if (kind === "csv") return { err: "", wire: fromCsv(src), kind: "csv", srcLabel: "Source Data (CSV)" };
+    if (kind === "tsv") return { err: "", wire: fromTsv(src), kind: "tsv", srcLabel: "Source Data (TSV)" };
+    if (kind === "jsonl") return { err: "", wire: fromJsonl(src), kind: "json", srcLabel: "Source Data (JSONL)" };
+    if (kind === "yaml") return { err: "", wire: fromYamlSimple(src), kind: "yaml", srcLabel: "Source Data (YAML)" };
+    if (kind === "xml") return { err: "", wire: fromXmlSimple(src), kind: "xml", srcLabel: "Source Data (XML)" };
+    const doc = decode(src);
+    return { err: doc.errors.length ? doc.errors.join("; ") : "", wire: src, kind: "leant", srcLabel: "Source Data (LeanT)" };
+  } catch (e) {
+    return { err: e.message || String(e), wire: "", kind, srcLabel: "Source Data" };
+  }
+}
+
+function render() {
+  const src = pgIn.value;
+  const res = serialize(src);
+  if (res.srcLabel) document.getElementById("pgInTitle").textContent = res.srcLabel;
+
+  const inTok = estimateTokens(src, res.kind === "leant" ? "leant" : "json");
+  document.getElementById("pgInStat").textContent = `${src.length} B · ~${inTok} tok`;
+
+  const hasErr = Boolean(res.err) && res.kind !== "leant";
+  pgEditorWrap.classList.toggle("has-error", Boolean(res.err));
+  pgOutWrap.classList.toggle("has-error", hasErr);
+
+  const hlLang = "language-" + (res.kind === "leant" ? "leant" : (res.kind === "xml" ? "xml" : (res.kind === "yaml" ? "yaml" : (res.kind === "csv" || res.kind === "tsv" ? res.kind : "json"))));
+  pgInPre.innerHTML = LeantUI.highlightCode(src, hlLang) + "\n";
+  syncScroll();
+
+  if (res.err) {
+    pgErrBar.textContent = res.err;
+    pgErrBar.classList.add("show");
+  } else {
+    pgErrBar.textContent = "";
+    pgErrBar.classList.remove("show");
+  }
+
+  let lang = "language-leant";
+  if (hasErr) {
+    lastOut = "# Fix input syntax on the left:\n# " + res.err;
+  } else if (viewMode === "text") {
+    lastOut = toText(res.wire);
+    lang = "language-txt";
+  } else if (viewMode === "md") {
+    lastOut = toMarkdown(res.wire);
+    lang = "language-markdown";
+  } else if (viewMode === "json") {
+    lastOut = JSON.stringify(toJson(res.wire), null, 2);
+    lang = "language-json";
+  } else {
+    lastOut = res.wire;
+  }
+
+  document.getElementById("pgViewNote").textContent = VIEW_NOTES[viewMode];
+  pgOutCode.className = lang;
+  pgOutCode.innerHTML = LeantUI.highlightCode(lastOut, lang);
+
+  const statEl = document.getElementById("pgOutStat");
+  if (hasErr) {
+    statEl.textContent = "Syntax error";
+    statEl.className = "delta-bad";
+  } else {
+    const outTok = estimateTokens(lastOut, lang === "language-json" ? "json" : "leant");
+    const delta = inTok > 0 && viewMode === "wire" && res.kind !== "leant" ? Math.round((1 - outTok / inTok) * 100) : null;
+    statEl.textContent = `${lastOut.length} B · ~${outTok} tok` + (delta !== null ? ` (${delta >= 0 ? "-" : "+"}${Math.abs(delta)}%)` : "");
+    statEl.className = "delta-ok";
+  }
+}
+
+function selectSample(key) {
+  const s = SAMPLES[key] || SAMPLES.config;
+  activeSample = key;
+  inputMode = s.mode;
+  pgIn.value = s.text;
+  document.getElementById("pgInTitle").textContent = s.label;
+  document.querySelectorAll("[data-sample]").forEach(b => b.classList.toggle("active", b.getAttribute("data-sample") === key));
+  render();
+}
+
+function syncScroll() {
+  pgInPre.scrollTop = pgIn.scrollTop;
+  pgInPre.scrollLeft = pgIn.scrollLeft;
+}
+
+pgIn.addEventListener("scroll", syncScroll);
+pgIn.addEventListener("keyup", () => { syncScroll(); requestAnimationFrame(syncScroll); });
+pgIn.addEventListener("click", syncScroll);
+
+pgIn.addEventListener("keydown", e => {
+  if (e.key === "Tab") {
+    e.preventDefault();
+    const s = pgIn.selectionStart, en = pgIn.selectionEnd;
+    pgIn.setRangeText("  ", s, en, "end");
+    render();
+  }
+  requestAnimationFrame(syncScroll);
+});
+
+document.querySelectorAll("[data-sample]").forEach(btn => {
+  btn.addEventListener("click", () => selectSample(btn.getAttribute("data-sample")));
+});
+
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    viewMode = btn.getAttribute("data-view");
+    document.querySelectorAll("[data-view]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    render();
+  });
+});
+
+document.getElementById("btnReset").addEventListener("click", () => selectSample(activeSample));
+document.getElementById("btnCopyOut").addEventListener("click", () => LeantUI.copyText(lastOut, "Copied serialized output."));
+pgIn.addEventListener("input", render);
+
+LeantUI.initChrome("playground");
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  const reqMode = params.get("mode");
+  if (reqMode === "csv") selectSample("csv");
+  else if (reqMode === "schema") selectSample("schema");
+  else if (reqMode === "leant" || reqMode === "leane" || reqMode === "text" || reqMode === "md" || reqMode === "decode") {
+    selectSample("leant");
+    if (reqMode === "text" || reqMode === "md") {
+      viewMode = reqMode;
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === viewMode));
+    }
+  } else {
+    selectSample("config");
+  }
+  try {
+    const handed = sessionStorage.getItem("leant.handoff");
+    if (handed) {
+      sessionStorage.removeItem("leant.handoff");
+      pgIn.value = handed;
+      render();
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

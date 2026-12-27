@@ -1,0 +1,15 @@
+[package]
+name = "leant"
+version = "1.0.0"
+edition = "2021"
+authors = ["XERJ Team <team@xerj.org>"]
+license = "Apache-2.0"
+description = "Zero-dependency LeanT (Extended Lean) wire protocol and AI prompt encoder, streaming parser, deterministic to_text and to_markdown serializers, CSV converter, and HTTP negotiator."
+readme = "README.md"
+homepage = "https://leant.org/"
+documentation = "https://leant.org/spec"
+repository = "https://github.com/xerj-team/leant"
+keywords = ["leant", "lean", "llm", "mcp", "wire-protocol"]
+categories = ["encoding", "parser-implementations"]
+
+[dependencies]

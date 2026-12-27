@@ -1,0 +1,54 @@
+{
+  "name": "@xerj/leant",
+  "version": "1.0.0",
+  "description": "Zero-dependency LeanT (Extended Lean) encoder, streaming parser, deterministic toText and toMarkdown converters, HTTP/MCP adapters, and format translators.",
+  "author": "XERJ Team <team@xerj.org>",
+  "license": "Apache-2.0",
+  "homepage": "https://leant.org/",
+  "bugs": {
+    "url": "https://github.com/xerj-team/leant/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xerj-team/leant.git",
+    "directory": "sdk/js"
+  },
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "leant": "bin/leant.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "leant",
+    "lean",
+    "llm",
+    "mcp",
+    "tokenizer",
+    "wire-protocol",
+    "prompt-engineering",
+    "markdown",
+    "json-alternative"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

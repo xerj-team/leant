@@ -1,0 +1,51 @@
+/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  X-Content-Type-Options: nosniff
+  Vary: Accept
+
+/
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+/sdk/js/src/*.mjs
+  Content-Type: application/javascript; charset=utf-8
+
+/sdk/js/src/*.d.ts
+  Content-Type: text/plain; charset=utf-8
+
+/sdk/js/bin/*.mjs
+  Content-Type: application/javascript; charset=utf-8
+
+/sdk/rs/src/*.rs
+  Content-Type: text/plain; charset=utf-8
+
+/sdk/py/leant/*.py
+  Content-Type: text/plain; charset=utf-8
+
+/sdk/go/*.go
+  Content-Type: text/plain; charset=utf-8
+
+/examples/*.mjs
+  Content-Type: application/javascript; charset=utf-8
+
+/examples/*.py
+  Content-Type: text/plain; charset=utf-8
+
+/examples/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/dist/SHA256SUMS
+  Content-Type: text/plain; charset=utf-8
+
+/dist/*.tar.gz
+  Content-Type: application/gzip
+  Cache-Control: public, max-age=86400

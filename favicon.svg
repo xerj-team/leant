@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#181818"/>
+  <rect x="0" y="0" width="64" height="5" rx="2" fill="#3b94ff"/>
+  <text x="8" y="45" font-family="'Lato', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif" font-weight="900" font-size="35" letter-spacing="-1.2" fill="#ffffff">L<tspan fill="#3b94ff">T</tspan></text>
+</svg>

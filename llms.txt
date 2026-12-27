@@ -1,0 +1,21 @@
+# LeanT (https://leant.org)
+> LeanT (Extended Lean) is a JSON-like line-based AI data protocol combining Lean 4 blockless scoping, namespace hoisting, line-1 dataset summaries, explicit `by <witness>` / `sorry` annotations, and deterministic `toText` / `toMarkdown` serialization for 14.8x fewer polyglot search wire tokens, 6.8x fewer SQL table tokens, and 0.0% BPE drift.
+
+## Pages
+* [Overview & 5 Unique Differentiators](https://leant.org/): Extended Lean data protocol overview, 5 clickable differentiator cards (`14.8x` tokens & solving speed, `0.0%` BPE/context drift, `0 LLM` human text & Markdown, `3/4` mid-stream cut survival, `4/4` proof gates), and 6 Lean 4 additions
+* [Benchmarks & Token Studies](https://leant.org/benchmarks): Format Showdown (JSON, TOON, TSON, CSV, TSV, YAML, XML, Markdown vs LeanT v1.0), XERJ rc107 (`-93.3%`), rflx v4.7.0 Arena (`-75.6%`)
+* [Serialization Playground](https://leant.org/playground): Pick or edit JSON/CSV/Schema data, inspect serialized LeanT notation, and switch between Human Text (`toText`), Markdown (`toMarkdown`), and JSON
+* [Cross-Platform SDKs & Converters](https://leant.org/sdks): Zero-dep `leant` packages for PyPI (`leant`), crates.io (`leant`), Go (`sdk/go@v1.0.0`), JS/TS (`@xerj/leant`), and CLI, mirroring GitHub README
+* [Cookbook Examples](https://leant.org/examples): Four real-world before-and-after recipes for database tables, unescaped code snippets, `by`/`sorry` checklists, and single-route HTTP negotiation
+* [Formal Spec & Witness Grammar](https://leant.org/spec): All frame types (`ctx`, `in`, `ok`, `sum`, `cols`, `no`, `weak`, `mode`, `pitfall`, `req`/`inv`/`flow`, `#` comments)
+* [Repository README](https://leant.org/README.md): GitHub landing page mirror with SVG figures and benchmarks
+* [Markdown Spec Mirror](https://leant.org/index.md): Single-file spec & numbers
+* [GitHub Repository](https://github.com/xerj-team/leant): Source, tests, examples & bundles
+
+## Download Bundles (`/dist/`)
+* [leant-js-1.0.0.tar.gz](https://leant.org/dist/leant-js-1.0.0.tar.gz)
+* [leant-py-1.0.0.tar.gz](https://leant.org/dist/leant-py-1.0.0.tar.gz)
+* [leant-rs-1.0.0.tar.gz](https://leant.org/dist/leant-rs-1.0.0.tar.gz)
+* [leant-go-1.0.0.tar.gz](https://leant.org/dist/leant-go-1.0.0.tar.gz)
+* [leant-examples-1.0.0.tar.gz](https://leant.org/dist/leant-examples-1.0.0.tar.gz)
+* [SHA256SUMS](https://leant.org/dist/SHA256SUMS)

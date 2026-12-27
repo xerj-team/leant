@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet LeanT: Extended Lean as API &amp; Data Protocol (Up to 14.8x Fewer Tokens)</title>
+<meta name="description" content="LeanT (Extended Lean) is a line-based text data protocol for AI: semantic context, line-1 summaries, explicit by/sorry proof gates, deterministic toText and toMarkdown views, up to 14.8x fewer tokens, and 0.0% BPE escape drift.">
+<meta name="theme-color" content="#f9fbfd">
+<link rel="canonical" href="https://leant.org/">
+<link rel="alternate" type="text/markdown" href="/index.md" title="LeanT Specification (Markdown)">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Agent Index (llms.txt)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XERJ · LEANT">
+<meta property="og:title" content="Meet LeanT: Extended Lean as API &amp; Data Protocol (Up to 14.8x Fewer Tokens)">
+<meta property="og:description" content="Line-based AI data protocol with module context, line-1 summaries, explicit by/sorry witness checks, toText/toMarkdown serialization, 0.0% BPE drift, and up to 14.8x fewer tokens.">
+<meta property="og:url" content="https://leant.org/">
+<meta property="og:image" content="https://leant.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://leant.org/og-square.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meet LeanT: Extended Lean as API &amp; Data Protocol (Up to 14.8x Fewer Tokens)">
+<meta name="twitter:description" content="14.8x fewer wire tokens · 0.0% BPE escape drift · mid-stream cut survival · by/sorry checks · deterministic toText &amp; toMarkdown · JS, Python, Rust &amp; Go SDKs.">
+<meta name="twitter:image" content="https://leant.org/og-twitter.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a href="/" class="brand">LEAN<span class="acc">T</span></a>
+  <span class="nav-links">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/benchmarks" data-nav="benchmarks">Benchmarks</a>
+    <a href="/playground" data-nav="playground">Playground</a>
+    <a href="/sdks" data-nav="sdks">SDKs</a>
+    <a href="/examples" data-nav="examples">Examples</a>
+    <a href="/spec" data-nav="spec">Spec</a>
+  </span>
+  <span class="spacer"></span>
+  <span class="nav-right">
+    <a class="nav-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)"><img src="/lean-logo.svg" alt="Lean™" class="lean-logo-nav" width="54" height="20"></a>
+    <a class="nav-stars" href="https://github.com/xerj-team/leant" target="_blank" rel="noopener" aria-label="LeanT on GitHub"><svg class="gh-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="nav-star-sep" aria-hidden="true"><svg class="star-ico" viewBox="0 0 16 16" width="11" height="11"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></span><span class="nav-stars-n" data-gh-stars="0">0</span></a>
+    <span class="theme-switch" aria-label="Theme">
+      <button type="button" data-theme="day">Day</button><span>&middot;</span><button type="button" data-theme="night">Night</button>
+    </span>
+  </span>
+</nav>
+
+<main>
+  <!-- 1. HERO + 5 UNIQUE DIFFERENTIATOR CARDS ON TOP -->
+  <section>
+    <h1 class="hero"><span class="accent">MEET LEANT.</span> EXTENDED LEAN AS API/DATA PROTOCOL<br>TO SAVE UP TO <span class="accent">14.8<span class="unit-x">x</span></span> TOKENS FOR AI.</h1>
+    <p class="lead" style="margin-bottom: 24px;">
+      <strong>LeanT</strong> extends familiar Lean 4 scoping and proof syntax into a universal wire protocol for AI APIs, tables, schemas, and prompts. It eliminates serialization bloat (up to <strong>14.8x</strong> fewer tokens with <strong>0.0%</strong> escape drift) and expands deterministically into readable plain English (<code>toText</code>) or GitHub-Flavored Markdown (<code>toMarkdown</code>) at zero LLM cost.
+    </p>
+
+    <div class="uc-cards" role="tablist" aria-label="LeanT Core Differentiators">
+      <button class="uc-card active" type="button" role="tab" aria-selected="true" aria-controls="ucStage" data-uc="tokens">
+        <div class="uc-card-top">
+          <span class="uc-num">01</span>
+          <span class="uc-tag">tokens &amp; speed</span>
+        </div>
+        <div class="uc-card-val">14.8<span class="unit-x">x</span></div>
+        <div class="uc-card-title">Tokens &amp; Agent Speed</div>
+        <div class="uc-card-sub">13,350 &rarr; 901 tok &middot; 96.1s &rarr; 38.2s agent solves</div>
+      </button>
+      <button class="uc-card" type="button" role="tab" aria-selected="false" aria-controls="ucStage" data-uc="drift">
+        <div class="uc-card-top">
+          <span class="uc-num">02</span>
+          <span class="uc-tag">context safety</span>
+        </div>
+        <div class="uc-card-val">0.0%</div>
+        <div class="uc-card-title">Zero Context &amp; BPE Drift</div>
+        <div class="uc-card-sub">0/61 identifier splits vs 47.5% on JSON \n</div>
+      </button>
+      <button class="uc-card" type="button" role="tab" aria-selected="false" aria-controls="ucStage" data-uc="serialize">
+        <div class="uc-card-top">
+          <span class="uc-num">03</span>
+          <span class="uc-tag">toText &amp; toMarkdown</span>
+        </div>
+        <div class="uc-card-val">0 LLM</div>
+        <div class="uc-card-title">Human &amp; Markdown Views</div>
+        <div class="uc-card-sub">Deterministic plain English + GFM tables &amp; docs</div>
+      </button>
+      <button class="uc-card" type="button" role="tab" aria-selected="false" aria-controls="ucStage" data-uc="stream">
+        <div class="uc-card-top">
+          <span class="uc-num">04</span>
+          <span class="uc-tag">stream resilient</span>
+        </div>
+        <div class="uc-card-val">3/4</div>
+        <div class="uc-card-title">Mid-Stream Cut Survival</div>
+        <div class="uc-card-sub">Records intact at 75% byte cut vs 0/4 JSON</div>
+      </button>
+      <button class="uc-card" type="button" role="tab" aria-selected="false" aria-controls="ucStage" data-uc="audits">
+        <div class="uc-card-top">
+          <span class="uc-num">05</span>
+          <span class="uc-tag">by / sorry gates</span>
+        </div>
+        <div class="uc-card-val">4/4</div>
+        <div class="uc-card-title">Proof &amp; Witness Audits</div>
+        <div class="uc-card-sub">Flags unproved sorry claims vs 0/4 on prose</div>
+      </button>
+    </div>
+
+    <div class="uc-stage" id="ucStage" role="tabpanel">
+      <div class="uc-stage-bar">
+        <span class="uc-stage-name" id="ucDetailTitle">01 &middot; Tokens &amp; Thinking Payoff (14.8x wire / 4.1x E2E)</span>
+        <span class="uc-stage-desc" id="ucDetailDesc">Hoists paths via <code>in dir/</code> and strips JSON punctuation, cutting multi-turn coding agent tokens 75.6% (+152.7% solves/min in <code>rflx</code>).</span>
+      </div>
+      <div class="diff-grid">
+        <div class="code-card">
+          <div class="code-hdr">
+            <span class="code-hdr-left">
+              <strong class="bad-lbl" id="ucBadTitle">JSON</strong>
+              <span class="hdr-metric" id="ucBadMetric">1,376 B &middot; 395 tok</span>
+            </span>
+          </div>
+          <pre class="wrap-mobile"><code id="ucBadCode" class="language-json"></code></pre>
+        </div>
+        <div class="code-card" id="ucGoodCard">
+          <div class="code-hdr">
+            <span class="code-hdr-left">
+              <strong class="ok-lbl" id="ucGoodTitle">LeanT</strong>
+              <span class="hdr-metric" id="ucGoodMetric">817 B &middot; 196 tok (-50.4%)</span>
+            </span>
+            <span class="seg-switch" role="group" aria-label="Output format">
+              <button class="seg-btn active" type="button" data-home-view="leant">LeanT</button>
+              <button class="seg-btn" type="button" data-home-view="text">Human Text</button>
+              <button class="seg-btn" type="button" data-home-view="md">Markdown</button>
+            </span>
+          </div>
+          <pre class="wrap-mobile"><code id="ucGoodCode" class="language-leant"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WHAT LEANT ADDS ON TOP OF <LEAN LOGO> -->
+  <section>
+    <h2 class="scene scene-with-logo">
+      <span>WHAT LEANT ADDS ON TOP OF</span>
+      <a class="inline-lean-link" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <img src="/lean-logo.svg" alt="Lean 4" class="lean-logo-inline" width="88" height="33">
+      </a>
+    </h2>
+
+    <div class="diff-grid">
+      <div class="code-card" id="addSearch">
+        <div class="ext-hdr">
+          <div class="ext-num-box">01</div>
+          <div class="ext-hdr-copy">
+            <div class="code-hdr-main">ctx, in dir/, ok space, no, weak</div>
+            <div class="code-hdr-sub">Code, Search &amp; RAG Wire</div>
+          </div>
+        </div>
+        <div class="code-note">
+          Hoists directory prefixes once, emits unescaped lines behind one space, and states zero hits or low-scoring tail matches explicitly.
+        </div>
+        <pre class="wrap-mobile"><code class="language-leant"># ctx binds module purpose once; in hoists repeating paths
+ctx src/auth/ : JWT EdDSA verification and session revocation
+in src/auth/
+
+# ok file:lines : kind #score + 1 leading space for verbatim code
+ok jwt.rs:42,43 : fn #0.94
+ pub fn verify_jwt(tok: &amp;str, key: &amp;DecodingKey) -&gt; Result&lt;Claims&gt; {
+     decode::&lt;Claims&gt;(tok, key, &amp;val).map(|d| d.claims)
+ }
+
+# explicit zero hit abstention and &lt;50% tail noise budget
+no "verify_ecdsa" : zero-hits
+weak tail hits &lt;50% top score | fix: refine scope to src/auth/</code></pre>
+      </div>
+
+      <div class="code-card" id="addTables">
+        <div class="ext-hdr">
+          <div class="ext-num-box">02</div>
+          <div class="ext-hdr-copy">
+            <div class="code-hdr-main">sum, cols=default, in col=val</div>
+            <div class="code-hdr-sub">SQL, CSV &amp; Telemetry Tables</div>
+          </div>
+        </div>
+        <div class="code-note">
+          Summarizes counts and ranges on line 1, omits modal defaults in <code>cols</code>, and groups repeating partition columns under <code>in</code>.
+        </div>
+        <pre class="wrap-mobile"><code class="language-leant"># line 1 summary gives totals, distributions, and numeric bounds
+sum 12 rows | status=healthy:11,degraded:1 | p99_ms=14..47 | rps=1200..2465
+
+# cols defines modal defaults so matching cells stay empty
+cols id	status=healthy	p99_ms	rps
+
+# in col=val factors repeating partition keys once per group
+in region=us-east-1
+ svc_1		14	1200
+ svc_2		17	1315
+in region=eu-central-1
+ svc_10	degraded	41	2235</code></pre>
+      </div>
+
+      <div class="code-card" id="addTools">
+        <div class="ext-hdr">
+          <div class="ext-num-box">03</div>
+          <div class="ext-hdr-copy">
+            <div class="code-hdr-main">mode, ok tool.arg, ok tool : call</div>
+            <div class="code-hdr-sub">Function Schemas &amp; Tool Calls</div>
+          </div>
+        </div>
+        <div class="code-note">
+          Flattens nested JSON Schemas onto one line per parameter (2.6x smaller) alongside flat single-line tool calls.
+        </div>
+        <pre class="wrap-mobile"><code class="language-leant"># flat tool schema (1 parameter per line, zero JSON boilerplate)
+mode schema | code_search
+ctx code_search/ : Search workspace symbols and source files
+ok code_search.query : string required | Symbol or regex
+ok code_search.scope : string required | enum=code|tests|all default="code"
+ok code_search.limit : integer optional | default=8
+
+# single line tool call frame + machine readable mode tag
+ok tool.code_search : call | call_id=call_9f2a query=verify_jwt scope=code
+mode tool_call | code_search</code></pre>
+      </div>
+
+      <div class="code-card" id="addPrompts">
+        <div class="ext-hdr">
+          <div class="ext-num-box">04</div>
+          <div class="ext-hdr-copy">
+            <div class="code-hdr-main"> 42\t, pitfall, req / inv / flow, #</div>
+            <div class="code-hdr-sub">Prompts &amp; Proof Gates (by / sorry)</div>
+          </div>
+        </div>
+        <div class="code-note">
+          Anchors exact line numbers (<code> 42\t</code>), pins pitfalls, ignores <code>#</code> comments, and binds checks to <code>by</code> witnesses or <code>sorry</code>.
+        </div>
+        <pre class="wrap-mobile"><code class="language-leant"># execution mode, line anchored code ( 42\t), and safety pitfalls
+mode batch | edit once, compile once, verify invariants
+ok src/auth/jwt.rs:42-43
+ 42	pub fn verify_jwt(tok: &amp;str, key: &amp;DecodingKey) -&gt; Result&lt;Claims&gt; {
+ 43	    let val = Validation::new(Algorithm::EdDSA);
+pitfall Never re-enable Algorithm::HS256 fallback in Validation::new
+
+# verifiable assertions vs explicit unproved gaps (by / sorry)
+req jwt_valid : check jti blocklist before Claims | by test:jwt_revocation
+inv alg_eddsa : Validation::new uses Algorithm::EdDSA | by ast
+flow refresh_rotation : check_exp -&gt; rotate_token | sorry</code></pre>
+      </div>
+
+      <div class="code-card" id="addTransport">
+        <div class="ext-hdr">
+          <div class="ext-num-box">05</div>
+          <div class="ext-hdr-copy">
+            <div class="code-hdr-main">text/vnd.leant + fromJson / Csv / Yaml</div>
+            <div class="code-hdr-sub">HTTP Negotiation &amp; Format Translators</div>
+          </div>
+        </div>
+        <div class="code-note">
+          Upgrades HTTP routes with <code>Accept: text/vnd.leant</code>, chunked streaming parsers, and bidirectional converters from JSON, JSONL, CSV, TSV, YAML, and XML.
+        </div>
+        <pre class="wrap-mobile"><code class="language-py">from leant import from_json, starlette_or_json_response
+
+# Convert any existing JSON, CSV, YAML, or XML payload into LeanT
+wire = from_json(api_payload)
+
+# Return compact text/vnd.leant to AI clients, JSON to browsers
+body, ctype, headers = starlette_or_json_response(
+    records, accept_header=request.headers.get("accept")
+)</code></pre>
+      </div>
+
+      <div class="code-card" id="addHuman">
+        <div class="ext-hdr">
+          <div class="ext-num-box">06</div>
+          <div class="ext-hdr-copy">
+            <div class="code-hdr-main">toText, toMarkdown, toJson</div>
+            <div class="code-hdr-sub">Deterministic Human &amp; Markdown Output</div>
+          </div>
+        </div>
+        <div class="code-note">
+          Expands compact wire into readable English (<code>toText</code>) or GitHub-Flavored Markdown tables, fenced code blocks, and <code>[x]/[ ]</code> audit tasks (<code>toMarkdown</code>) with zero LLM calls.
+        </div>
+        <pre class="wrap-mobile"><code class="language-js">import { toText, toMarkdown, toJson } from "@xerj/leant";
+
+const readable = toText(wire);       // Clean plain English summary
+const markdown = toMarkdown(wire);   // GFM table, fenced code, checklists
+const structured = toJson(wire);     // Full typed AST JSON object</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DIRECTORY -->
+  <section>
+    <h2 class="scene">EXPLORE MORE</h2>
+    <div class="row-list">
+      <a class="row-item" href="/benchmarks">
+        <span class="row-k">Benchmarks</span>
+        <p class="row-v">Format showdown (vs JSON, TOON, TSON, CSV, TSV, YAML, XML, Markdown), XERJ rc107 BPE study, and rflx v4.7.0 arena.</p>
+        <span class="row-go">/benchmarks &rarr;</span>
+      </a>
+      <a class="row-item" href="/playground">
+        <span class="row-k">Playground</span>
+        <p class="row-v">Serialization viewer: edit JSON or CSV on the left, inspect LeanT wire, Human Text, or Markdown on the right.</p>
+        <span class="row-go">/playground &rarr;</span>
+      </a>
+      <a class="row-item" href="/sdks">
+        <span class="row-k">SDKs &amp; Bundles</span>
+        <p class="row-v">Zero-dependency packages for Python, Rust, Go, JavaScript/TypeScript, and CLI plus release archives and SHA256SUMS.</p>
+        <span class="row-go">/sdks &rarr;</span>
+      </a>
+      <a class="row-item" href="/examples">
+        <span class="row-k">Examples</span>
+        <p class="row-v">Runnable before-and-after recipes for database tables, unescaped code hits, proof gates, and HTTP Accept negotiation.</p>
+        <span class="row-go">/examples &rarr;</span>
+      </a>
+      <a class="row-item" href="/spec">
+        <span class="row-k">Specification</span>
+        <p class="row-v">Complete frame grammar, HTTP Accept headers, machine mirrors (/index.md, /llms.txt), and format trade-offs.</p>
+        <span class="row-go">/spec &rarr;</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span><strong>XERJ &middot; LEANT</strong> &middot; Extended Lean AI Data Protocol &middot; Apache-2.0</span>
+      <a class="foot-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <span>Built on</span>
+        <img src="/lean-logo.svg" alt="Lean™" class="lean-logo-sm" width="54" height="20">
+      </a>
+    </div>
+    <div class="foot-links">
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/playground">Playground</a>
+      <a href="/sdks">SDKs</a>
+      <a href="/examples">Examples</a>
+      <a href="/spec">Spec</a>
+      <a href="/index.md">index.md</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>
+      <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/leant-ui.js"></script>
+<script type="module">
+import { toText, toMarkdown } from "/sdk/js/src/index.mjs";
+(function () {
+  var CASES = {
+    tokens: {
+      detailTitle: "01 · Tokens & Agent Speed (14.8x wire / 4.1x E2E)",
+      detailHtml: "Strips JSON punctuation and hoists paths via <code>in dir/</code> (<code>13,350 &rarr; 901</code> polyglot tokens), shrinking E2E agent runs by 75.6% (<code>96.1s &rarr; 38.2s</code> in <code>rflx</code>).",
+      badTitle: "JSON",
+      badMetric: "1,376 B · 395 tok · 96.1s agent solve",
+      badLang: "language-json",
+      badCode: '{\n  "query": "verify_jwt",\n  "hits": [\n    {\n      "path": "src/auth/jwt.rs",\n      "lines": [42, 43, 44],\n      "score": 0.94,\n      "body": "pub fn verify_jwt(tok: &str, key: &DecodingKey) -> Result<Claims> {\\n    let val = Validation::new(Algorithm::EdDSA);\\n    decode::<Claims>(tok, key, &val).map(|d| d.claims)\\n}"\n    },\n    {\n      "path": "src/auth/middleware.rs",\n      "lines": [88, 89],\n      "score": 0.88,\n      "body": "let claims = verify_jwt(bearer, &state.jwt_key)?;\\nif state.blocklist.contains(&claims.jti).await? { return Err(AuthErr::Revoked); }"\n    }\n  ]\n}',
+      goodTitle: "LeanT",
+      goodMetric: "817 B · 196 tok (-50.4%) · 38.2s solve",
+      defaultView: "leant",
+      goodCode: 'ctx src/auth/ : JWT EdDSA verification & revocation blocklist\nin src/auth/\nok jwt.rs:42,43,44 : fn #0.94\n pub fn verify_jwt(tok: &str, key: &DecodingKey) -> Result<Claims> {\n     let val = Validation::new(Algorithm::EdDSA);\n     decode::<Claims>(tok, key, &val).map(|d| d.claims)\n }\nok middleware.rs:88,89 : fn #0.88\n let claims = verify_jwt(bearer, &state.jwt_key)?;\n if state.blocklist.contains(&claims.jti).await? { return Err(AuthErr::Revoked); }'
+    },
+    drift: {
+      detailTitle: "02 · Zero Context & BPE Drift (0.0% splits)",
+      detailHtml: "JSON string escaping (<code>\\n</code>, <code>\\\"</code>) fuses indentation with identifiers, splitting <strong>47.5%</strong> (29/61) of code symbols across subword tokens. <strong>LeanT</strong> keeps native code intact at <strong>0.0%</strong> split drift.",
+      badTitle: "Escaped JSON String",
+      badMetric: "47.5% BPE identifier splits (29/61)",
+      badLang: "language-json",
+      badCode: '{\n  "file": "auth/token.rs",\n  "snippet": "fn verify_eddsa(hdr: &Header) -> bool {\\n    matches!(hdr.alg, Algorithm::EdDSA)\\n}\\n# \\"hdr\\" + \\"\\\\n\\" glue splits BPE tokens"\n}',
+      goodTitle: "LeanT Raw Frame",
+      goodMetric: "0.0% BPE splits (0/61) · exact tokens",
+      defaultView: "leant",
+      goodCode: 'in auth/\nok token.rs:10,11,12 : fn\n fn verify_eddsa(hdr: &Header) -> bool {\n     matches!(hdr.alg, Algorithm::EdDSA)\n }\n# Zero backslash escapes: lexer sees normal indentation and identifiers'
+    },
+    serialize: {
+      detailTitle: "03 · Deterministic Human & Markdown Views (0 LLM)",
+      detailHtml: "Send compact LeanT wire to models, then call <code>toText()</code> or <code>toMarkdown()</code> locally for readable UI summaries, GFM tables, fenced code blocks, and checklists.",
+      badTitle: "Compact LeanT Wire",
+      badMetric: "355 B · 68 tok sent to AI",
+      badLang: "language-leant",
+      badCode: 'sum 4 rows | status=healthy:3,degraded:1 | p99_ms=14..42\ncols id\tstatus=healthy\tp99_ms\nin region=us-east\n svc_1\t\t14\n svc_2\t\t17\nin region=eu-west\n svc_3\tdegraded\t42\n svc_4\t\t20',
+      goodTitle: "Markdown (toMarkdown)",
+      goodMetric: "0 LLM cost · deterministic GFM",
+      defaultView: "md",
+      goodCode: 'sum 4 rows | status=healthy:3,degraded:1 | p99_ms=14..42\ncols id\tstatus=healthy\tp99_ms\nin region=us-east\n svc_1\t\t14\n svc_2\t\t17\nin region=eu-west\n svc_3\tdegraded\t42\n svc_4\t\t20'
+    },
+    stream: {
+      detailTitle: "04 · Mid-Stream Cut Survival (3/4 intact)",
+      detailHtml: "Every LeanT line stands alone. At a <strong>75% byte truncation</strong>, JSON throws a syntax error (0/4 usable) while LeanT yields 3/4 parsed records immediately.",
+      badTitle: "JSON at 75% Byte Cut",
+      badMetric: "SyntaxError · 0/4 records recovered",
+      badLang: "language-json",
+      badCode: '{\n  "hits": [\n    { "path": "auth/jwt.rs", "line": 42 },\n    { "path": "auth/keys.rs", "line": 18 },\n    { "path": "auth/session.rs", "line": 71 },\n    { "path": "auth/oauth',
+      goodTitle: "LeanT at 75% Cut",
+      goodMetric: "3/4 records usable right away",
+      defaultView: "leant",
+      goodCode: 'in auth/\nok jwt.rs:42 : fn\n fn verify_jwt() { check_sig(); }\nok keys.rs:18 : fn\n fn load_ed25519() { read_pem(); }\nok session.rs:71 : fn\n fn check_revoked() { query_jti(); }'
+    },
+    audits: {
+      detailTitle: "05 · Proof & Witness Audits (4/4 sorry catches)",
+      detailHtml: "Claims in <code>req</code>, <code>inv</code>, and <code>flow</code> lines must name a witness (<code>by ast</code>, <code>by test:...</code>) or explicitly expose an unproved <code>sorry</code> gap.",
+      badTitle: "Unchecked JSON Notes",
+      badMetric: "0/4 unproven claims caught",
+      badLang: "language-json",
+      badCode: '{\n  "status": "verified",\n  "notes": [\n    "JWT verification checks EdDSA signature",\n    "Refresh rotation assumed working"\n  ]\n}',
+      goodTitle: "LeanT Witness Contract",
+      goodMetric: "4/4 catches · flags sorry gaps",
+      defaultView: "leant",
+      goodCode: 'mode batch | edit once, verify invariants\nctx src/auth/ : JWT EdDSA verification & revocation blocklist\nok src/auth/jwt.rs:42-43\n 42\tpub fn verify_jwt(tok: &str, key: &DecodingKey) -> Result<Claims> {\n 43\t    let val = Validation::new(Algorithm::EdDSA);\npitfall Never re-enable Algorithm::HS256 fallback\nreq jwt_valid : check jti blocklist before Claims | by test:jwt_revocation\ninv alg_eddsa : Validation::new uses Algorithm::EdDSA | by ast\nflow refresh_rotation : check_exp -> rotate_token | sorry'
+    }
+  };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-uc]"));
+  var currentUcKey = "tokens";
+  var homeView = "leant";
+
+  function setUc(key) {
+    currentUcKey = key;
+    var d = CASES[key];
+    document.getElementById("ucDetailTitle").textContent = d.detailTitle;
+    document.getElementById("ucDetailDesc").innerHTML = d.detailHtml;
+
+    document.getElementById("ucBadTitle").textContent = d.badTitle;
+    document.getElementById("ucBadMetric").textContent = d.badMetric;
+    var badEl = document.getElementById("ucBadCode");
+    badEl.className = d.badLang;
+    badEl.setAttribute("data-raw", d.badCode);
+
+    var goodEl = document.getElementById("ucGoodCode");
+    if (homeView === "text") {
+      document.getElementById("ucGoodTitle").textContent = "Human Text";
+      document.getElementById("ucGoodMetric").textContent = "toText() · 0 LLM cost";
+      goodEl.className = "language-txt";
+      goodEl.setAttribute("data-raw", toText(d.goodCode));
+    } else if (homeView === "md") {
+      document.getElementById("ucGoodTitle").textContent = "Markdown";
+      document.getElementById("ucGoodMetric").textContent = "toMarkdown() · GFM output";
+      goodEl.className = "language-markdown";
+      goodEl.setAttribute("data-raw", toMarkdown(d.goodCode));
+    } else {
+      document.getElementById("ucGoodTitle").textContent = d.goodTitle;
+      document.getElementById("ucGoodMetric").textContent = d.goodMetric;
+      goodEl.className = "language-leant";
+      goodEl.setAttribute("data-raw", d.goodCode);
+    }
+
+    tabs.forEach(function (b) {
+      var on = b.getAttribute("data-uc") === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    LeantUI.highlightAllBlocks(document.getElementById("ucStage"));
+  }
+
+  function syncViewButtons() {
+    document.querySelectorAll("[data-home-view]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-home-view") === homeView);
+    });
+  }
+
+  document.querySelectorAll("[data-home-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      homeView = btn.getAttribute("data-home-view");
+      syncViewButtons();
+      setUc(currentUcKey);
+    });
+  });
+
+  function selectUcKey(k) {
+    homeView = (CASES[k] && CASES[k].defaultView) || "leant";
+    syncViewButtons();
+    setUc(k);
+  }
+
+  tabs.forEach(function (b, idx) {
+    b.addEventListener("click", function () { selectUcKey(b.getAttribute("data-uc")); });
+    b.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      if (next !== null) {
+        e.preventDefault();
+        tabs[next].focus();
+        selectUcKey(tabs[next].getAttribute("data-uc"));
+      }
+    });
+  });
+  LeantUI.initChrome("home");
+  setUc("tokens");
+})();
+</script>
+</body>
+</html>

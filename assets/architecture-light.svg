@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" fill="none">
+  <rect width="1200" height="456" fill="#f9fbfd" stroke="#d1d9e2" stroke-width="1"/>
+  <text x="48" y="42" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="22" fill="#1e2430">WHAT LEANT ADDS ON TOP OF LEAN 4 (6 LAYERS)</text>
+  <text x="48" y="66" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5a6472">Six additive data, transport, and deterministic serialization layers built over Lean scoping and by / sorry checks.</text>
+
+  <rect x="48" y="90" width="352" height="106" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <rect x="48" y="90" width="4" height="106" fill="#386ee0"/>
+  <text x="66" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#386ee0">01 · WIRE SCOPING</text>
+  <text x="66" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" fill="#1e2430">ctx, in dir/, ok, no, weak</text>
+  <text x="66" y="160" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">Hoists paths once, emits raw lines behind 1 space.</text>
+  <text x="66" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="11" fill="#14532d">14.8x polyglot · 0.0% BPE drift</text>
+
+  <rect x="416" y="90" width="352" height="106" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <rect x="416" y="90" width="4" height="106" fill="#16a34a"/>
+  <text x="434" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#14532d">02 · TABULAR DATA</text>
+  <text x="434" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" fill="#1e2430">sum, cols=default, in col=val</text>
+  <text x="434" y="160" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">Summary header, omitted defaults, hoisted groups.</text>
+  <text x="434" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="11" fill="#14532d">6.8x vs JSON (-85.4%)</text>
+
+  <rect x="48" y="210" width="352" height="106" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <rect x="48" y="210" width="4" height="106" fill="#0369a1"/>
+  <text x="66" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#0369a1">03 · TOOL SCHEMAS</text>
+  <text x="66" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" fill="#1e2430">mode, ok tool.arg, ok tool : call</text>
+  <text x="66" y="280" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">Flat parameter declarations and single-line calls.</text>
+  <text x="66" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="11" fill="#14532d">2.6x smaller schemas (-61.0%)</text>
+
+  <rect x="416" y="210" width="352" height="106" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <rect x="416" y="210" width="4" height="106" fill="#6d28d9"/>
+  <text x="434" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#6d28d9">04 · PROOF &amp; CONTRACTS</text>
+  <text x="434" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" fill="#1e2430"> 42\t, pitfall, req/inv/flow, #</text>
+  <text x="434" y="280" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">Line anchors, pitfall rails, by test / sorry gates.</text>
+  <text x="434" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="11" fill="#14532d">4/4 sorry catches vs 0/4</text>
+
+  <rect x="48" y="330" width="352" height="102" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <rect x="48" y="330" width="4" height="102" fill="#b45309"/>
+  <text x="66" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#b45309">05 · TRANSPORT &amp; FORMATS</text>
+  <text x="66" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" fill="#1e2430">text/vnd.leant + fromJson / Csv / Yaml</text>
+  <text x="66" y="400" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">HTTP Accept negotiation + chunked streaming parser.</text>
+  <text x="66" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="11" fill="#14532d">3/4 records usable at 75% byte cut</text>
+
+  <rect x="416" y="330" width="352" height="102" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <rect x="416" y="330" width="4" height="102" fill="#14532d"/>
+  <text x="434" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#14532d">06 · HUMAN &amp; MARKDOWN</text>
+  <text x="434" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="14" fill="#1e2430">toText + toMarkdown + toJson</text>
+  <text x="434" y="400" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">Readable prose, GFM tables, code fences &amp; [x]/[ ] tasks.</text>
+  <text x="434" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600" font-size="11" fill="#14532d">0 LLM calls · 100% deterministic</text>
+
+  <rect x="792" y="90" width="360" height="342" fill="#f2f5fc" stroke="#d1d9e2" stroke-width="1"/>
+  <text x="812" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#5a6472">ZERO-DEPENDENCY PIPELINE</text>
+  <rect x="812" y="134" width="320" height="54" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <text x="828" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#1d4ed8">INPUT FORMATS</text>
+  <text x="828" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1e2430">JSON · JSONL · CSV · TSV · YAML · XML</text>
+  <line x1="972" y1="188" x2="972" y2="210" stroke="#386ee0" stroke-width="2"/>
+  <polygon points="966,208 978,208 972,216" fill="#386ee0"/>
+  <rect x="812" y="216" width="320" height="56" fill="#ffffff" stroke="#386ee0" stroke-width="1.5"/>
+  <text x="828" y="239" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#386ee0">LEANT v1.0 CORE</text>
+  <text x="828" y="259" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">JS · Python · Rust · Go · text/vnd.leant</text>
+  <line x1="892" y1="272" x2="892" y2="300" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="886,298 898,298 892,306" fill="#16a34a"/>
+  <line x1="1052" y1="272" x2="1052" y2="300" stroke="#6d28d9" stroke-width="2"/>
+  <polygon points="1046,298 1058,298 1052,306" fill="#6d28d9"/>
+  <rect x="812" y="306" width="152" height="106" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <text x="824" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#14532d">AI AGENTS / API</text>
+  <text x="824" y="352" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1e2430">Compact wire</text>
+  <text x="824" y="372" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">0.0% BPE drift</text>
+  <text x="824" y="392" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">Stream-safe lines</text>
+  <rect x="980" y="306" width="152" height="106" fill="#ffffff" stroke="#d1d9e2" stroke-width="1"/>
+  <text x="992" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#6d28d9">HUMAN + DOCS</text>
+  <text x="992" y="352" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1e2430">toText / English</text>
+  <text x="992" y="372" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#1e2430">toMarkdown / GFM</text>
+  <text x="992" y="392" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#5a6472">0 LLM cost</text>
+</svg>

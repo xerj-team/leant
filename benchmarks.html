@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks | LeanT Infographics, Sortable Data &amp; Self-Run Scripts</title>
+<meta name="description" content="Benchmark infographics, sortable results tables, CLI self-benchmark script, and AI agent prompt for LeanT vs JSON, TOON, CSV, TSV, YAML, XML, and Markdown.">
+<link rel="canonical" href="https://leant.org/benchmarks">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XERJ · LEANT">
+<meta property="og:title" content="Benchmarks | LeanT Infographics, Sortable Data &amp; Self-Run Scripts">
+<meta property="og:description" content="Benchmark infographics, sortable results tables, CLI self-benchmark script, and AI agent prompt for LeanT vs JSON, TOON, CSV, TSV, YAML, XML, and Markdown.">
+<meta property="og:url" content="https://leant.org/benchmarks">
+<meta property="og:image" content="https://leant.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Benchmarks | LeanT Infographics, Sortable Data &amp; Self-Run Scripts">
+<meta name="twitter:description" content="Benchmark infographics, sortable results tables, CLI self-benchmark script, and AI agent prompt for LeanT vs JSON, TOON, CSV, TSV, YAML, XML, and Markdown.">
+<meta name="twitter:image" content="https://leant.org/og-twitter.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a href="/" class="brand">LEAN<span class="acc">T</span></a>
+  <span class="nav-links">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/benchmarks" data-nav="benchmarks">Benchmarks</a>
+    <a href="/playground" data-nav="playground">Playground</a>
+    <a href="/sdks" data-nav="sdks">SDKs</a>
+    <a href="/examples" data-nav="examples">Examples</a>
+    <a href="/spec" data-nav="spec">Spec</a>
+  </span>
+  <span class="spacer"></span>
+  <span class="nav-right">
+    <a class="nav-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)"><img src="/lean-logo.svg" alt="Lean™" class="lean-logo-nav" width="54" height="20"></a>
+    <a class="nav-stars" href="https://github.com/xerj-team/leant" target="_blank" rel="noopener" aria-label="LeanT on GitHub"><svg class="gh-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="nav-star-sep" aria-hidden="true"><svg class="star-ico" viewBox="0 0 16 16" width="11" height="11"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></span><span class="nav-stars-n" data-gh-stars="0">0</span></a>
+    <span class="theme-switch" aria-label="Theme">
+      <button type="button" data-theme="day">Day</button><span>&middot;</span><button type="button" data-theme="night">Night</button>
+    </span>
+  </span>
+</nav>
+
+<main>
+  <!-- 1. HERO + KPI STRIP + BENCHMARK YOURSELF (AT TOP) -->
+  <section>
+    <h1 class="page-title">LEANT BENCHMARKS <span class="accent">&amp; TOKEN INFOGRAPHICS</span></h1>
+    <p class="muted-copy">
+      Reproducible wire compression, BPE tokenizer drift, midstream truncation recovery, and live coding agent runs. Run the benchmark script or agent prompt below against your own payloads.
+    </p>
+
+    <div class="stat-band">
+      <div class="stat-cell">
+        <div class="stat-v">14.8<span class="unit-x">x</span></div>
+        <div class="stat-k">Polyglot Search Wire (o200k)</div>
+        <div class="stat-s">13,350 to 901 tokens (-93.3%)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-v pos">6.8<span class="unit-x">x</span></div>
+        <div class="stat-k">SQL Telemetry vs JSON</div>
+        <div class="stat-s">68 tok vs 465 JSON, 134 TOON, 88 TSV</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-v">0.0%</div>
+        <div class="stat-k">BPE Escape Split Rate</div>
+        <div class="stat-s">0/61 identifier splits vs 47.5% on JSON \n</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-v pos">4.1<span class="unit-x">x</span></div>
+        <div class="stat-k">E2E Coding Agent Tokens</div>
+        <div class="stat-s">+152.7% solves/min in rflx v4.7.0 (8/8 pass)</div>
+      </div>
+    </div>
+
+    <h2 class="scene">BENCHMARK YOURSELF</h2>
+    <div class="tab-bar" role="tablist" aria-label="Self Benchmark Runner">
+      <button class="tab-btn active" type="button" data-self-tab="cli">1. CLI Script (Run on Any JSON / CSV)</button>
+      <button class="tab-btn" type="button" data-self-tab="prompt">2. AI Agent Benchmark Prompt</button>
+    </div>
+
+    <div class="tab-panel active" id="self-cli">
+      <div class="code-card" id="cSelfCli">
+        <div class="code-hdr">
+          <span>Self Contained Shell Benchmark (Node 18+)</span>
+          <button class="copy-btn" data-copy-target="cSelfCli" type="button">Copy CLI Script</button>
+        </div>
+        <pre><code class="language-bash">mkdir -p /tmp/leant-bench/sdk &amp;&amp; cd /tmp/leant-bench
+curl -fsSLO https://leant.org/dist/leant-js-1.0.0.tar.gz
+curl -fsSLO https://leant.org/dist/leant-examples-1.0.0.tar.gz
+curl -fsSL https://leant.org/dist/SHA256SUMS -o SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xzf leant-js-1.0.0.tar.gz -C sdk
+tar -xzf leant-examples-1.0.0.tar.gz
+
+# Run the 4 workload showdown + 25%/50%/75%/100% stream cut benchmark
+node examples/format_showdown.mjs
+
+# wc -c counts UTF-8 bytes; compare token counts with your tokenizer or estimateTokens
+cat /path/to/your_api.json | node sdk/js/bin/leant.mjs json2leant - | wc -c
+cat /path/to/your_rows.csv | node sdk/js/bin/leant.mjs csv2leant - | wc -c
+cat /path/to/tool_schema.json | node sdk/js/bin/leant.mjs schema2prompt - tool_name</code></pre>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="self-prompt">
+      <div class="code-card" id="cSelfPrompt">
+        <div class="code-hdr">
+          <span>Copy Into Claude Code, Codex, Cursor, or Antigravity</span>
+          <button class="copy-btn" data-copy-target="cSelfPrompt" type="button">Copy Agent Prompt</button>
+        </div>
+        <pre class="wrap-mobile"><code class="language-markdown">Benchmark LeanT (https://leant.org/sdk/js/src/index.mjs) against our repository payloads:
+1. Pick 3 real JSON API responses, 1 SQL/CSV export, and 1 MCP or OpenAI tool schema from this workspace.
+2. Convert each using LeanT (`fromJson`, `fromCsv`, `schemaToLeantPrompt`) and compare against Pretty JSON, TOON, CSV/TSV, and XML.
+3. Measure bytes, token counts (o200k or cl100k if tiktoken is installed, otherwise `estimateTokens`), escaped newline count, and intact records at a 75% byte truncation cut.
+4. Print a markdown table showing baseline tokens, LeanT tokens, compression factor (`xN`), percentage reduction, and survival rate.</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INFOGRAPHICS: 4 WIRE WORKLOADS -->
+  <section>
+    <h2 class="scene">WIRE &amp; SCHEMA INFOGRAPHIC (4 WORKLOADS)</h2>
+    <p class="muted-copy">Lower is better. Each plot scales to the baseline format of its own workload.</p>
+
+    <div class="vchart">
+      <div class="vc-legend">
+        <b class="base">Baseline (JSON / XML)</b>
+        <b class="alt">Other Formats (TOON / TSV / MD)</b>
+        <b class="win">LeanT (text/vnd.leant)</b>
+      </div>
+
+      <div class="vc-groups">
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">395</span></span></div>
+            <div class="vc-col alt"><span class="vc-bar" style="height: 74.4%"><span class="vc-v">294</span></span></div>
+            <div class="vc-col alt"><span class="vc-bar" style="height: 57.5%"><span class="vc-v">227</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 49.6%"><span class="vc-v">196</span></span></div>
+          </div>
+          <div class="vc-axis">
+            <span>JSON</span><span>XML</span><span>MD</span><span class="win">LeanT</span>
+          </div>
+          <div class="vc-title"><span>Code API (4 hits)</span><span class="delta-ok">2.0<span class="unit-x">x</span> (-50.4%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">465</span></span></div>
+            <div class="vc-col alt"><span class="vc-bar" style="height: 28.8%"><span class="vc-v">134</span></span></div>
+            <div class="vc-col alt"><span class="vc-bar" style="height: 18.9%"><span class="vc-v">88</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 14.6%"><span class="vc-v">68</span></span></div>
+          </div>
+          <div class="vc-axis">
+            <span>JSON</span><span>TOON</span><span>TSV</span><span class="win">LeanT</span>
+          </div>
+          <div class="vc-title"><span>SQL (12 rows)</span><span class="delta-ok">6.8<span class="unit-x">x</span> (-85.4%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">213</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 39%"><span class="vc-v">83</span></span></div>
+          </div>
+          <div class="vc-axis">
+            <span>JSON Schema</span><span class="win">LeanT</span>
+          </div>
+          <div class="vc-title"><span>Tool Schema</span><span class="delta-ok">2.6<span class="unit-x">x</span> (-61.0%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">213</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 71.4%"><span class="vc-v">152</span></span></div>
+          </div>
+          <div class="vc-axis">
+            <span>XML Prompt</span><span class="win">LeanT</span>
+          </div>
+          <div class="vc-title"><span>Prompt Contract</span><span class="delta-ok">1.4<span class="unit-x">x</span> (-28.6%)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter Format Showdown Table">
+      <span class="filter-lbl">Filter Workload:</span>
+      <button class="filter-btn active" type="button" data-wf="all">All (19)</button>
+      <button class="filter-btn" type="button" data-wf="Code Search API">Code API</button>
+      <button class="filter-btn" type="button" data-wf="SQL Telemetry">SQL Telemetry</button>
+      <button class="filter-btn" type="button" data-wf="OpenAI Tool Schema">Tool Schema</button>
+      <button class="filter-btn" type="button" data-wf="Prompt File Contract">Prompt Contract</button>
+    </div>
+
+    <p class="scroll-hint">Swipe sideways to see tokens, savings, and notes &rarr;</p>
+    <div class="tbl-wrap">
+      <table id="tblShowdown" data-sortable>
+        <thead>
+          <tr>
+            <th class="sort-th" data-col="0" data-type="str">Workload<span class="sort-ind"></span></th>
+            <th class="sort-th" data-col="1" data-type="str">Format<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="2" data-type="num">Bytes<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="3" data-type="num">Est. Tokens<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="4" data-type="num">vs Baseline<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="5" data-type="num">Escapes<span class="sort-ind"></span></th>
+            <th class="sort-th" data-col="6" data-type="str">75% Cut / Notes<span class="sort-ind"></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-wf="Code Search API"><td>Code Search API (4 hits)</td><td>Pretty JSON</td><td class="num" data-val="1376">1,376 B</td><td class="num" data-val="395">395</td><td class="num" data-val="0">baseline</td><td class="num" data-val="4">4</td><td class="delta-bad">0 / 4 records</td></tr>
+          <tr data-wf="Code Search API"><td>Code Search API (4 hits)</td><td>Compact JSON</td><td class="num" data-val="1034">1,034 B</td><td class="num" data-val="395">395</td><td class="num" data-val="0">0.0%</td><td class="num" data-val="4">4</td><td class="delta-bad">0 / 4 records</td></tr>
+          <tr data-wf="Code Search API"><td>Code Search API (4 hits)</td><td>JSONL</td><td class="num" data-val="844">844 B</td><td class="num" data-val="329">329</td><td class="num" data-val="-16.7">-16.7%</td><td class="num" data-val="4">4</td><td class="delta-bad">Escaped strings</td></tr>
+          <tr data-wf="Code Search API"><td>Code Search API (4 hits)</td><td>YAML</td><td class="num" data-val="922">922 B</td><td class="num" data-val="211">211</td><td class="num" data-val="-46.6">-46.6%</td><td class="num" data-val="0">0</td><td class="delta-bad">Indent state risk</td></tr>
+          <tr data-wf="Code Search API"><td>Code Search API (4 hits)</td><td>XML</td><td class="num" data-val="947">947 B</td><td class="num" data-val="294">294</td><td class="num" data-val="-25.6">-25.6%</td><td class="num" data-val="0">0</td><td class="delta-bad">Unclosed tags</td></tr>
+          <tr data-wf="Code Search API"><td>Code Search API (4 hits)</td><td>Markdown</td><td class="num" data-val="782">782 B</td><td class="num" data-val="227">227</td><td class="num" data-val="-42.5">-42.5%</td><td class="num" data-val="0">0</td><td class="delta-bad">No prefix factoring</td></tr>
+          <tr data-wf="Code Search API" class="row-win"><td>Code Search API (4 hits)</td><td>LeanT v1.0</td><td class="num" data-val="817">817 B</td><td class="num" data-val="196">196</td><td class="num delta-ok" data-val="-50.4">-50.4%</td><td class="num" data-val="0">0</td><td class="delta-ok">3 / 4 records intact</td></tr>
+
+          <tr data-wf="SQL Telemetry"><td>SQL Telemetry (12 rows)</td><td>Pretty JSON</td><td class="num" data-val="1392">1,392 B</td><td class="num" data-val="465">465</td><td class="num" data-val="0">baseline</td><td class="num" data-val="0">0</td><td class="delta-bad">0 / 12 rows</td></tr>
+          <tr data-wf="SQL Telemetry"><td>SQL Telemetry (12 rows)</td><td>Compact JSON</td><td class="num" data-val="959">959 B</td><td class="num" data-val="465">465</td><td class="num" data-val="0">0.0%</td><td class="num" data-val="0">0</td><td class="delta-bad">0 / 12 rows</td></tr>
+          <tr data-wf="SQL Telemetry"><td>SQL Telemetry (12 rows)</td><td>TOON</td><td class="num" data-val="468">468 B</td><td class="num" data-val="134">134</td><td class="num" data-val="-71.2">-71.2%</td><td class="num" data-val="0">0</td><td>Repeats region/status 12x</td></tr>
+          <tr data-wf="SQL Telemetry"><td>SQL Telemetry (12 rows)</td><td>TSON</td><td class="num" data-val="441">441 B</td><td class="num" data-val="130">130</td><td class="num" data-val="-72.0">-72.0%</td><td class="num" data-val="0">0</td><td>No summary or hoisting</td></tr>
+          <tr data-wf="SQL Telemetry"><td>SQL Telemetry (12 rows)</td><td>CSV</td><td class="num" data-val="433">433 B</td><td class="num" data-val="129">129</td><td class="num" data-val="-72.3">-72.3%</td><td class="num" data-val="0">0</td><td>Comma escaping, no summary</td></tr>
+          <tr data-wf="SQL Telemetry"><td>SQL Telemetry (12 rows)</td><td>TSV</td><td class="num" data-val="433">433 B</td><td class="num" data-val="88">88</td><td class="num" data-val="-81.1">-81.1%</td><td class="num" data-val="0">0</td><td>No summary or default fill</td></tr>
+          <tr data-wf="SQL Telemetry" class="row-win"><td>SQL Telemetry (12 rows)</td><td>LEANT (sum+cols+in)</td><td class="num" data-val="355">355 B</td><td class="num" data-val="68">68</td><td class="num delta-ok" data-val="-85.4">-85.4%</td><td class="num" data-val="0">0</td><td class="delta-ok">Top summary + hoisted + stream safe</td></tr>
+
+          <tr data-wf="OpenAI Tool Schema"><td>OpenAI Tool Schema</td><td>Pretty JSON Schema</td><td class="num" data-val="949">949 B</td><td class="num" data-val="213">213</td><td class="num" data-val="0">baseline</td><td class="num" data-val="0">0</td><td class="delta-bad">Schema key bloat</td></tr>
+          <tr data-wf="OpenAI Tool Schema"><td>OpenAI Tool Schema</td><td>Compact JSON Schema</td><td class="num" data-val="615">615 B</td><td class="num" data-val="213">213</td><td class="num" data-val="0">0.0%</td><td class="num" data-val="0">0</td><td class="delta-bad">Repeated object wrappers</td></tr>
+          <tr data-wf="OpenAI Tool Schema" class="row-win"><td>OpenAI Tool Schema</td><td>LEANT Schema</td><td class="num" data-val="516">516 B</td><td class="num" data-val="83">83</td><td class="num delta-ok" data-val="-61.0">-61.0%</td><td class="num" data-val="0">0</td><td class="delta-ok">1 param per line</td></tr>
+
+          <tr data-wf="Prompt File Contract"><td>Prompt File Contract</td><td>XML Prompt Tags</td><td class="num" data-val="876">876 B</td><td class="num" data-val="213">213</td><td class="num" data-val="0">baseline</td><td class="num" data-val="0">0</td><td class="delta-bad">No line/witness anchors</td></tr>
+          <tr data-wf="Prompt File Contract" class="row-win"><td>Prompt File Contract</td><td>LEANT Contract</td><td class="num" data-val="730">730 B</td><td class="num" data-val="152">152</td><td class="num delta-ok" data-val="-28.6">-28.6%</td><td class="num" data-val="0">0</td><td class="delta-ok">Line anchored + witness</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. INFOGRAPHIC: XERJ RC107 REAL TOKENIZER & STREAM CUT STUDY -->
+  <section>
+    <h2 class="scene">XERJ RC107 REAL TOKENIZER &amp; RESILIENCE STUDY</h2>
+    <p class="muted-copy"><code>rc107</code> (XERJ search/def wire release study) measured across <code>o200k</code>, <code>cl100k</code>, <code>Qwen2.5 Coder</code>, and <code>MiniLM</code> vocabularies.</p>
+
+    <div class="vchart">
+      <div class="vc-groups">
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">13,350</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 6.7%"><span class="vc-v">901</span></span></div>
+          </div>
+          <div class="vc-axis"><span>Baseline</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>Polyglot (o200k)</span><span class="delta-ok">14.8<span class="unit-x">x</span> (-93.3%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">5,785</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 11.9%"><span class="vc-v">686</span></span></div>
+          </div>
+          <div class="vc-axis"><span>Baseline</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>Release Gate (16x10)</span><span class="delta-ok">8.4<span class="unit-x">x</span> (-88.1%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">47.5%</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 2%"><span class="vc-v">0.0%</span></span></div>
+          </div>
+          <div class="vc-axis"><span>JSON \n</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>BPE Boundary Split Rate</span><span class="delta-ok">0 / 61 splits</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 2%"><span class="vc-v">0 / 4</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 75%"><span class="vc-v">3 / 4</span></span></div>
+          </div>
+          <div class="vc-axis"><span>JSON</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>75% Midstream Cut Survival</span><span class="delta-ok">Higher is better</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="scroll-hint">Swipe sideways to see baseline, LeanT, and outcomes &rarr;</p>
+    <div class="tbl-wrap">
+      <table id="tblRc107" data-sortable>
+        <thead>
+          <tr>
+            <th class="sort-th" data-col="0" data-type="str">Experiment<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="1" data-type="num">Baseline<span class="sort-ind"></span></th>
+            <th>LeanT<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="3" data-type="num">Compression<span class="sort-ind"></span></th>
+            <th class="sort-th" data-col="4" data-type="str">Verified Outcome<span class="sort-ind"></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-win"><td>10-Query Polyglot Code Search (<code>o200k</code>)</td><td class="num" data-val="13350">13,350 tok</td><td class="num" data-val="901">901 tok</td><td class="num delta-ok" data-val="14.8">14.8x (-93.3%)</td><td class="delta-ok">97.8% locator savings at 293 tok</td></tr>
+          <tr class="row-win"><td>16x10 Multi-Language Release Gate</td><td class="num" data-val="5785">5,785 tok</td><td class="num" data-val="686">686 tok</td><td class="num delta-ok" data-val="8.4">8.4x (-88.1%)</td><td class="delta-ok">16 / 16 passing</td></tr>
+          <tr class="row-win"><td>Escaped Newline Split (61 IDs, 4 tokenizers)</td><td class="num" data-val="47.5">47.5% (29/61)</td><td class="num" data-val="0">0.0% (0/61)</td><td class="num delta-ok" data-val="100">0 splits</td><td class="delta-ok">Zero BPE boundary corruption</td></tr>
+          <tr class="row-win"><td>6-Task Security Audit Head to Head</td><td class="num" data-val="1214">1,214 wire / 8,162 out tok</td><td class="num" data-val="952">952 wire / 6,704 out tok</td><td class="num delta-ok" data-val="1.3">-21.6% wire</td><td class="delta-ok">-17.9% out, 4 vs 5 turns, 4/4 sorry catches</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. INFOGRAPHIC: RFLX V4.7.0 LIVE CODING AGENT ARENA -->
+  <section>
+    <h2 class="scene">RFLX V4.7.0 LIVE CODING AGENT ARENA</h2>
+    <p class="muted-copy"><code>rflx</code> (XERJ coding harness using LeanT turn context): billed tokens, solve throughput, and pass rate across RFLX Native, Antigravity, OpenCode, and Codex.</p>
+
+    <div class="vchart">
+      <div class="vc-legend">
+        <b class="base">Baseline Agent Tokens</b>
+        <b class="win">LeanT + rflx v4.7.0 Tokens</b>
+      </div>
+      <div class="vc-groups">
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">675.7k</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 24.4%"><span class="vc-v">164.7k</span></span></div>
+          </div>
+          <div class="vc-axis"><span>Baseline</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>RFLX Domains (8)</span><span class="delta-ok">4.1<span class="unit-x">x</span> (-75.6%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">343.0k</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 23.7%"><span class="vc-v">81.2k</span></span></div>
+          </div>
+          <div class="vc-axis"><span>Baseline</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>RFLX Verify (4)</span><span class="delta-ok">4.2<span class="unit-x">x</span> (-76.3%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">246.8k</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 45.5%"><span class="vc-v">112.2k</span></span></div>
+          </div>
+          <div class="vc-axis"><span>Baseline</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>Antigravity Starter</span><span class="delta-ok">2.2<span class="unit-x">x</span> (-54.5%)</span></div>
+        </div>
+
+        <div class="vc-group">
+          <div class="vc-plot">
+            <div class="vc-col base"><span class="vc-bar" style="height: 100%"><span class="vc-v">412.0k</span></span></div>
+            <div class="vc-col win"><span class="vc-bar" style="height: 72.4%"><span class="vc-v">298.3k</span></span></div>
+          </div>
+          <div class="vc-axis"><span>Baseline</span><span class="win">LeanT</span></div>
+          <div class="vc-title"><span>OpenCode Verify (4)</span><span class="delta-ok">-27.6% (3/4)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="scroll-hint">Swipe sideways to see token delta and pass rates &rarr;</p>
+    <div class="tbl-wrap">
+      <table id="tblArena" data-sortable>
+        <thead>
+          <tr>
+            <th class="sort-th" data-col="0" data-type="str">Harness &amp; Suite<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="1" data-type="num">Baseline Tokens<span class="sort-ind"></span></th>
+            <th>LeanT + rflx<span class="sort-ind"></span></th>
+            <th class="num sort-th" data-col="3" data-type="num">Delta<span class="sort-ind"></span></th>
+            <th class="sort-th" data-col="4" data-type="str">Pass Rate<span class="sort-ind"></span></th>
+            <th class="sort-th" data-col="5" data-type="str">Throughput / Notes<span class="sort-ind"></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-win"><td>RFLX Native: Starter 3</td><td class="num" data-val="217124">217,124</td><td class="num" data-val="48187">48,187</td><td class="num delta-ok" data-val="-77.8">-77.8%</td><td>3/3 to 3/3</td><td>+92.5% solves/min</td></tr>
+          <tr class="row-win"><td>RFLX Native: Multi-file Domains (8)</td><td class="num" data-val="675735">675,735</td><td class="num" data-val="164738">164,738</td><td class="num delta-ok" data-val="-75.6">-75.6%</td><td>7/8 to 8/8</td><td>+152.7% solves/min</td></tr>
+          <tr class="row-win"><td>RFLX Native: Final 4-Task Verify</td><td class="num" data-val="342953">342,953</td><td class="num" data-val="81186">81,186</td><td class="num delta-ok" data-val="-76.3">-76.3%</td><td>4/4 to 4/4</td><td>96.1s to 38.2s (+151.6%/min)</td></tr>
+          <tr><td>Antigravity: Starter 3</td><td class="num" data-val="246799">246,799</td><td class="num" data-val="112240">112,240</td><td class="num delta-ok" data-val="-54.5">-54.5%</td><td>3/3 to 3/3</td><td>Verified cross harness</td></tr>
+          <tr><td>Antigravity: Final 4-Task Verify</td><td class="num" data-val="284354">284,354</td><td class="num" data-val="190594">190,594</td><td class="num delta-ok" data-val="-33.0">-33.0%</td><td>3/4 to 3/4</td><td>Verified cross harness</td></tr>
+          <tr><td>OpenCode: Final 4-Task Verify</td><td class="num" data-val="412002">412,002</td><td class="num" data-val="298259">298,259</td><td class="num delta-ok" data-val="-27.6">-27.6%</td><td>2/4 to 3/4</td><td>microblog -82.9%, log_policy -25.9%</td></tr>
+          <tr><td>Codex: Final 4-Task Verify</td><td class="num" data-val="185805">185,805</td><td class="num" data-val="149902">149,902</td><td class="num delta-ok" data-val="-19.3">-19.3%</td><td>2/4 to 2/4</td><td>scheduler -37.4%, log_policy -24.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span><strong>XERJ &middot; LEANT</strong> &middot; Benchmarks &middot; Apache-2.0</span>
+      <a class="foot-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <span>Built on</span>
+        <img src="/lean-logo.svg" alt="Lean™" class="lean-logo-sm" width="54" height="20">
+      </a>
+    </div>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/playground">Playground</a>
+      <a href="/sdks">SDKs</a>
+      <a href="/examples">Examples</a>
+      <a href="/spec">Spec</a>
+      <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>
+      <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/leant-ui.js"></script>
+<script>
+(function () {
+  document.querySelectorAll("[data-self-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-self-tab");
+      document.querySelectorAll("[data-self-tab]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-self-tab") === key);
+      });
+      ["cli", "prompt"].forEach(function (id) {
+        document.getElementById("self-" + id).classList.toggle("active", id === key);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-wf]").forEach(function (btn) {
+    if (btn.tagName !== "BUTTON") return;
+    btn.addEventListener("click", function () {
+      var wf = btn.getAttribute("data-wf");
+      document.querySelectorAll("button[data-wf]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-wf") === wf);
+      });
+      document.querySelectorAll("#tblShowdown tbody tr").forEach(function (tr) {
+        tr.style.display = (wf === "all" || tr.getAttribute("data-wf") === wf) ? "" : "none";
+      });
+    });
+  });
+
+  document.querySelectorAll("table[data-sortable]").forEach(function (tbl) {
+    var tbody = tbl.querySelector("tbody");
+    var headers = tbl.querySelectorAll("th.sort-th");
+    headers.forEach(function (th) {
+      th.addEventListener("click", function () {
+        var col = parseInt(th.getAttribute("data-col"), 10);
+        var type = th.getAttribute("data-type") || "str";
+        var dir = th.getAttribute("data-dir") === "asc" ? "desc" : "asc";
+        headers.forEach(function (h) {
+          h.classList.remove("sorted");
+          h.removeAttribute("data-dir");
+          var ind = h.querySelector(".sort-ind");
+          if (ind) ind.textContent = "";
+        });
+        th.classList.add("sorted");
+        th.setAttribute("data-dir", dir);
+        var ind = th.querySelector(".sort-ind");
+        if (ind) ind.textContent = dir === "asc" ? "▲" : "▼";
+
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+        rows.sort(function (a, b) {
+          var ca = a.children[col], cb = b.children[col];
+          if (type === "num") {
+            var va = parseFloat(ca.getAttribute("data-val") || ca.textContent.replace(/[^\d.-]/g, "")) || 0;
+            var vb = parseFloat(cb.getAttribute("data-val") || cb.textContent.replace(/[^\d.-]/g, "")) || 0;
+            return dir === "asc" ? va - vb : vb - va;
+          }
+          var sa = ca.textContent.trim().toLowerCase();
+          var sb = cb.textContent.trim().toLowerCase();
+          if (sa < sb) return dir === "asc" ? -1 : 1;
+          if (sa > sb) return dir === "asc" ? 1 : -1;
+          return 0;
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      });
+    });
+  });
+
+  LeantUI.initChrome("benchmarks");
+})();
+</script>
+</body>
+</html>

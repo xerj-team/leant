@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="472" viewBox="0 0 1200 472" fill="none">
+  <rect width="1200" height="472" fill="#181818" stroke="#333333" stroke-width="1"/>
+  <text x="48" y="42" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="22" fill="#eeeeee">FORMAT SHOWDOWN: TOKENS ACROSS 4 AI WORKLOADS</text>
+  <text x="48" y="66" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9eb0bc">Reproducible via node examples/format_showdown.mjs (lower is better; each group scaled to its baseline).</text>
+  <rect x="852" y="28" width="12" height="12" fill="#475569"/><text x="870" y="39" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9eb0bc">Baseline</text>
+  <rect x="946" y="28" width="12" height="12" fill="#64748b"/><text x="964" y="39" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9eb0bc">Alternative</text>
+  <rect x="1056" y="28" width="12" height="12" fill="#34d399"/><text x="1074" y="39" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#4ec9b0">LeanT v1.0</text>
+  <rect x="48" y="94" width="264" height="344" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+  <rect x="48" y="94" width="264" height="52" fill="#141414"/>
+  <line x1="48" y1="146" x2="312" y2="146" stroke="#333333" stroke-width="1"/>
+  <text x="64" y="116" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="14" fill="#eeeeee">Code Search API</text>
+  <text x="64" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#4ec9b0">4 hits · 2.0x (-50.4%)</text>
+  <line x1="66" y1="356" x2="294" y2="356" stroke="#333333" stroke-width="1"/>
+  <rect x="80.5" y="184.0" width="34.1" height="172.0" fill="#475569"/>
+  <text x="97.5" y="176.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">395</text>
+  <text x="97.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">JSON</text>
+  <rect x="135.4" y="228.0" width="34.1" height="128.0" fill="#64748b"/>
+  <text x="152.5" y="220.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">294</text>
+  <text x="152.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">XML</text>
+  <rect x="190.4" y="257.2" width="34.1" height="98.8" fill="#64748b"/>
+  <text x="207.5" y="249.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">227</text>
+  <text x="207.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">MD</text>
+  <rect x="245.4" y="270.7" width="34.1" height="85.3" fill="#34d399"/>
+  <text x="262.5" y="262.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#4ec9b0">196</text>
+  <text x="262.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#4ec9b0">LeanT</text>
+  <text x="180.0" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9eb0bc">estimated tokens</text>
+  <rect x="328" y="94" width="264" height="344" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+  <rect x="328" y="94" width="264" height="52" fill="#141414"/>
+  <line x1="328" y1="146" x2="592" y2="146" stroke="#333333" stroke-width="1"/>
+  <text x="344" y="116" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="14" fill="#eeeeee">SQL Telemetry</text>
+  <text x="344" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#4ec9b0">12 rows · 6.8x (-85.4%)</text>
+  <line x1="346" y1="356" x2="574" y2="356" stroke="#333333" stroke-width="1"/>
+  <rect x="360.4" y="184.0" width="34.1" height="172.0" fill="#475569"/>
+  <text x="377.5" y="176.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">465</text>
+  <text x="377.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">JSON</text>
+  <rect x="415.4" y="306.4" width="34.1" height="49.6" fill="#64748b"/>
+  <text x="432.5" y="298.4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">134</text>
+  <text x="432.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">TOON</text>
+  <rect x="470.4" y="323.4" width="34.1" height="32.6" fill="#64748b"/>
+  <text x="487.5" y="315.4" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">88</text>
+  <text x="487.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">TSV</text>
+  <rect x="525.5" y="330.8" width="34.1" height="25.2" fill="#34d399"/>
+  <text x="542.5" y="322.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#4ec9b0">68</text>
+  <text x="542.5" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#4ec9b0">LeanT</text>
+  <text x="460.0" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9eb0bc">estimated tokens</text>
+  <rect x="608" y="94" width="264" height="344" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+  <rect x="608" y="94" width="264" height="52" fill="#141414"/>
+  <line x1="608" y1="146" x2="872" y2="146" stroke="#333333" stroke-width="1"/>
+  <text x="624" y="116" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="14" fill="#eeeeee">OpenAI Tool Schema</text>
+  <text x="624" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#4ec9b0">1 tool · 2.6x (-61.0%)</text>
+  <line x1="626" y1="356" x2="854" y2="356" stroke="#333333" stroke-width="1"/>
+  <rect x="662.0" y="184.0" width="46.0" height="172.0" fill="#475569"/>
+  <text x="685.0" y="176.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">213</text>
+  <text x="685.0" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">JSON Schema</text>
+  <rect x="772.0" y="289.0" width="46.0" height="67.0" fill="#34d399"/>
+  <text x="795.0" y="281.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#4ec9b0">83</text>
+  <text x="795.0" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#4ec9b0">LeanT</text>
+  <text x="740.0" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9eb0bc">estimated tokens</text>
+  <rect x="888" y="94" width="264" height="344" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+  <rect x="888" y="94" width="264" height="52" fill="#141414"/>
+  <line x1="888" y1="146" x2="1152" y2="146" stroke="#333333" stroke-width="1"/>
+  <text x="904" y="116" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="14" fill="#eeeeee">Prompt Contract</text>
+  <text x="904" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="12" fill="#4ec9b0">vs XML · 1.4x (-28.6%)</text>
+  <line x1="906" y1="356" x2="1134" y2="356" stroke="#333333" stroke-width="1"/>
+  <rect x="942.0" y="184.0" width="46.0" height="172.0" fill="#475569"/>
+  <text x="965.0" y="176.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="500" font-size="13" fill="#eeeeee">213</text>
+  <text x="965.0" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="500" font-size="12" fill="#9eb0bc">XML</text>
+  <rect x="1052.0" y="233.3" width="46.0" height="122.7" fill="#34d399"/>
+  <text x="1075.0" y="225.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" font-size="13" fill="#4ec9b0">152</text>
+  <text x="1075.0" y="378" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="12" fill="#4ec9b0">LeanT</text>
+  <text x="1020.0" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9eb0bc">estimated tokens</text>
+</svg>

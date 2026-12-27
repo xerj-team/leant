@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Wire &amp; Witness Spec | LeanT v1.0</title>
+<meta name="description" content="LeanT v1.0 specification: line frames, directory hoisting, raw unescaped passage syntax, explicit witness annotations, toText &amp; toMarkdown views, and HTTP Accept: text/vnd.leant.">
+<link rel="canonical" href="https://leant.org/spec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XERJ · LEANT">
+<meta property="og:title" content="Formal Wire &amp; Witness Spec | LeanT v1.0">
+<meta property="og:description" content="LeanT v1.0 specification: line frames, directory hoisting, raw unescaped passage syntax, explicit witness annotations, toText &amp; toMarkdown views, and HTTP Accept: text/vnd.leant.">
+<meta property="og:url" content="https://leant.org/spec">
+<meta property="og:image" content="https://leant.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Formal Wire &amp; Witness Spec | LeanT v1.0">
+<meta name="twitter:description" content="LeanT v1.0 specification: line frames, directory hoisting, raw unescaped passage syntax, explicit witness annotations, and HTTP Accept: text/vnd.leant.">
+<meta name="twitter:image" content="https://leant.org/og-twitter.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a href="/" class="brand">LEAN<span class="acc">T</span></a>
+  <span class="nav-links">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/benchmarks" data-nav="benchmarks">Benchmarks</a>
+    <a href="/playground" data-nav="playground">Playground</a>
+    <a href="/sdks" data-nav="sdks">SDKs</a>
+    <a href="/examples" data-nav="examples">Examples</a>
+    <a href="/spec" data-nav="spec">Spec</a>
+  </span>
+  <span class="spacer"></span>
+  <span class="nav-right">
+    <a class="nav-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)"><img src="/lean-logo.svg" alt="Lean™" class="lean-logo-nav" width="54" height="20"></a>
+    <a class="nav-stars" href="https://github.com/xerj-team/leant" target="_blank" rel="noopener" aria-label="LeanT on GitHub"><svg class="gh-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="nav-star-sep" aria-hidden="true"><svg class="star-ico" viewBox="0 0 16 16" width="11" height="11"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></span><span class="nav-stars-n" data-gh-stars="0">0</span></a>
+    <span class="theme-switch" aria-label="Theme">
+      <button type="button" data-theme="day">Day</button><span>&middot;</span><button type="button" data-theme="night">Night</button>
+    </span>
+  </span>
+</nav>
+
+<main>
+  <section>
+    <h1 class="page-title">WIRE, TABULAR &amp; <span class="accent">WITNESS SPEC</span></h1>
+    <p class="muted-copy">
+      Line-oriented grammar (~120 lines to implement) extending formal Lean notation: zero string escaping inside code payloads, tabular schema/partition hoisting, <code>#</code> comment lines, deterministic <code>toText</code> + <code>toMarkdown</code> serializers, and optional witness annotations; unproven claims are marked <code>sorry</code>.
+    </p>
+
+    <div class="code-card" id="cSpecGrammar">
+      <div class="code-hdr">
+        <span>LeanT v1.0 Canonical Frames</span>
+        <button class="copy-btn" data-copy-target="cSpecGrammar" type="button">Copy Spec</button>
+      </div>
+      <pre class="wrap-mobile"><code class="language-leant"># Comments starting with # at column 1 are ignored by decoders and linters
+# 1. Namespace &amp; Directory Hoisting
+ctx src/auth/ : JWT EdDSA signature validation &amp; token blocklist
+in src/auth/
+
+# 2. Positive Records + Verbatim Lines (single leading space, ZERO \n or \" escapes)
+ok jwt.rs:42,43 : fn #0.94
+ pub fn verify_jwt(tok: &amp;str, key: &amp;DecodingKey) -&gt; Result&lt;Claims, AuthErr&gt; {
+     decode::&lt;Claims&gt;(tok, key, &amp;val).map(|d| d.claims)
+ }
+ok sessions.rs:120 : fn #0.31 weak | legacy HS256 fixture
+ pub async fn cleanup(pool: &amp;PgPool) -&gt; Result&lt;u64, Error&gt; { Ok(0) }
+
+# 3. Tabular Summary + Schema Defaults + Partition Hoisting (beats JSON, CSV, TSV, TOON, TSON)
+sum 12 rows | status=healthy:11,degraded:1 | p99_ms=14..47 | rps=1200..2465
+cols id	status=healthy	p99_ms	rps
+in region=us-east-1
+ svc_1		14	1200
+in region=eu-central-1
+ svc_10	degraded	41	2235
+
+# 4. Structured Abstentions &amp; Warnings
+no "verify_ecdsa" : zero-hits
+weak tail hits &lt;50% top score | fix: refine scope to src/auth/
+
+# 5. Execution Mode, Prompt Constraints &amp; Formal Witnesses
+mode batch | 2 hits
+pitfall Never re-enable Algorithm::HS256 fallback in Validation::new
+req jwt_valid : check jti blocklist before returning Claims | by test:jwt_revocation
+inv alg_eddsa : Validation::new always specifies Algorithm::EdDSA | by ast
+flow refresh_rotation : check_exp -&gt; rotate_token | sorry</code></pre>
+    </div>
+
+    <div class="grid-2" style="margin-top: 28px;">
+      <div class="spec-col">
+        <h3>Lean 4 &rarr; LeanT Lineage</h3>
+        <p>Rooted in <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean 4</a>: <code>in</code> mirrors <code>namespace</code>/<code>open</code> scoping, <code>ok loc : kind</code> mirrors typed declarations, and <code>req</code>/<code>inv</code>/<code>flow</code> carry explicit tactic/test witnesses (<code>by ast</code>, <code>by schema</code>, <code>by manual</code>, <code>by test:&lt;name&gt;</code>, <code>by proof:&lt;id&gt;</code>, or <code>sorry</code>).</p>
+      </div>
+      <div class="spec-col">
+        <h3>When to Use LeanT vs Keep JSON / Binary</h3>
+        <p>LeanT is a JSON-like text protocol for data read by AI models: REST API responses, search hits, SQL/CSV tables, event logs, tool schemas, or prompt contracts, with deterministic <code>toText</code> (<code>leant2text</code>) plain English and <code>toMarkdown</code> (<code>leant2md</code>) GFM views at zero LLM cost. For binary storage or non-LLM RPC, Parquet or Protobuf remain optimal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="scene">HTTP NEGOTIATION</h2>
+    <div class="code-card" id="cHttp">
+      <div class="code-hdr">
+        <span>Request / Response Headers</span>
+        <button class="copy-btn" data-copy-target="cHttp" type="button">Copy</button>
+      </div>
+      <pre><code class="language-bash">GET /v1/search?q=verify_jwt HTTP/1.1
+Accept: text/vnd.leant, application/json;q=0.5
+
+HTTP/1.1 200 OK
+Content-Type: text/vnd.leant; charset=utf-8
+Vary: Accept</code></pre>
+    </div>
+    <p class="muted-copy">Machine mirrors: <a href="/index.md"><code>/index.md</code></a> &middot; <a href="/llms.txt"><code>/llms.txt</code></a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span><strong>XERJ &middot; LEANT</strong> &middot; Spec v1.0 &middot; Apache-2.0</span>
+      <a class="foot-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <span>Built on</span>
+        <img src="/lean-logo.svg" alt="Lean™" class="lean-logo-sm" width="54" height="20">
+      </a>
+    </div>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/playground">Playground</a>
+      <a href="/sdks">SDKs</a>
+      <a href="/examples">Examples</a>
+      <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>
+      <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/leant-ui.js"></script>
+<script>LeantUI.initChrome("spec");</script>
+</body>
+</html>

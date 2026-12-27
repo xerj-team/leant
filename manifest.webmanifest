@@ -1,0 +1,14 @@
+{
+  "name": "LeanT: Extended Lean AI Data Protocol",
+  "short_name": "LeanT",
+  "description": "AI data protocol extending Lean 4 scoping: semantic context, explicit witnesses (by test, by ast) with flagged sorry gaps, deterministic toText and toMarkdown views, and up to 14.8x fewer tokens.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9fbfd",
+  "theme_color": "#386ee0",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

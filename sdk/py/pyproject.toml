@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leant"
+version = "1.0.0"
+description = "Zero-dependency LeanT (Extended Lean) AI data protocol, streaming parser, deterministic to_text and to_markdown serializers, FastAPI/MCP/OpenAI/Anthropic adapters, and converters."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "XERJ Team", email = "team@xerj.org"}]
+requires-python = ">=3.10"
+keywords = ["leant", "lean", "llm", "mcp", "wire-protocol", "prompt", "markdown", "json-alternative"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Homepage = "https://leant.org/"
+Documentation = "https://leant.org/spec"
+Repository = "https://github.com/xerj-team/leant"
+Issues = "https://github.com/xerj-team/leant/issues"
+
+[project.scripts]
+leant = "leant.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["leant*"]

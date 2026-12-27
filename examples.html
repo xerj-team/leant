@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookbook Examples | LeanT</title>
+<meta name="description" content="Four concrete before-and-after recipes showing where LeanT replaces JSON in real apps: database tables, code snippets, verification checklists, and HTTP APIs, plus toText and toMarkdown views.">
+<link rel="canonical" href="https://leant.org/examples">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XERJ · LEANT">
+<meta property="og:title" content="Cookbook Examples | LeanT">
+<meta property="og:description" content="Four before-and-after recipes for LeanT: e-commerce orders, unescaped code snippets, audit contracts, and HTTP Accept headers.">
+<meta property="og:url" content="https://leant.org/examples">
+<meta property="og:image" content="https://leant.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cookbook Examples | LeanT">
+<meta name="twitter:description" content="Concrete before-and-after recipes for database rows, code retrieval, verification gates, and REST APIs.">
+<meta name="twitter:image" content="https://leant.org/og-twitter.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a href="/" class="brand">LEAN<span class="acc">T</span></a>
+  <span class="nav-links">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/benchmarks" data-nav="benchmarks">Benchmarks</a>
+    <a href="/playground" data-nav="playground">Playground</a>
+    <a href="/sdks" data-nav="sdks">SDKs</a>
+    <a href="/examples" data-nav="examples">Examples</a>
+    <a href="/spec" data-nav="spec">Spec</a>
+  </span>
+  <span class="spacer"></span>
+  <span class="nav-right">
+    <a class="nav-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)"><img src="/lean-logo.svg" alt="Lean™" class="lean-logo-nav" width="54" height="20"></a>
+    <a class="nav-stars" href="https://github.com/xerj-team/leant" target="_blank" rel="noopener" aria-label="LeanT on GitHub"><svg class="gh-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="nav-star-sep" aria-hidden="true"><svg class="star-ico" viewBox="0 0 16 16" width="11" height="11"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></span><span class="nav-stars-n" data-gh-stars="0">0</span></a>
+    <span class="theme-switch" aria-label="Theme">
+      <button type="button" data-theme="day">Day</button><span>&middot;</span><button type="button" data-theme="night">Night</button>
+    </span>
+  </span>
+</nav>
+
+<main>
+  <section>
+    <h1 class="page-title">COOKBOOK <span class="accent">EXAMPLES</span></h1>
+    <p class="muted-copy">
+      Four real-world recipes showing how LeanT replaces noisy JSON in everyday software. Want to edit or serialize your own payload? <a href="/playground">Use the live Playground</a>.
+    </p>
+  </section>
+
+  <!-- RECIPE 1: E-COMMERCE DATABASE ROWS -->
+  <section id="recipe-orders">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px;">
+      <h2 class="scene" style="margin: 0;">01. DATABASE LISTS &amp; TABLES (<span class="accent">65% SMALLER</span>)</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button class="copy-btn" type="button" data-explain="orders" data-mode="text">Plain English (toText)</button>
+        <button class="copy-btn" type="button" data-explain="orders" data-mode="md">Markdown Table (toMarkdown)</button>
+        <a class="copy-btn" href="/playground" data-handoff="orders">Try in Playground &rarr;</a>
+      </div>
+    </div>
+    <p class="muted-copy" style="margin-bottom: 16px;">
+      When sending SQL rows or order lists to an AI assistant, JSON repeats every column name and common value on every item. LeanT writes defaults once (<code>status=shipped currency=USD</code>) and groups matching warehouses under <code>in warehouse=...</code>.
+    </p>
+
+    <div class="diff-grid">
+      <div class="code-card" id="ex1JsonCard">
+        <div class="code-hdr">
+          <strong class="bad-lbl">Regular JSON (492 B)</strong>
+          <button class="copy-btn" data-copy-target="ex1JsonCard" type="button">Copy</button>
+        </div>
+        <pre><code id="ex1Json" class="language-json">{
+  "orders": [
+    { "id": "ord_101", "warehouse": "nyc", "status": "shipped", "currency": "USD", "total": 84.00 },
+    { "id": "ord_102", "warehouse": "nyc", "status": "shipped", "currency": "USD", "total": 129.50 },
+    { "id": "ord_103", "warehouse": "ber", "status": "pending", "currency": "USD", "total": 42.00 },
+    { "id": "ord_104", "warehouse": "ber", "status": "shipped", "currency": "USD", "total": 310.00 }
+  ]
+}</code></pre>
+      </div>
+
+      <div class="code-card" id="ex1LeantCard">
+        <div class="code-hdr">
+          <strong class="ok-lbl">LeanT Table (169 B)</strong>
+          <button class="copy-btn" data-copy-target="ex1LeantCard" type="button">Copy</button>
+        </div>
+        <pre><code id="ex1Leant" class="language-leant">sum 4 rows | status=shipped:3,pending:1 | currency=USD:4 | total=42..310
+cols id	status=shipped	currency=USD	total
+in warehouse=nyc
+ ord_101			84
+ ord_102			129.5
+in warehouse=ber
+ ord_103	pending		42
+ ord_104			310</code></pre>
+      </div>
+    </div>
+    <div id="explain-orders" class="code-card" style="display: none; margin-top: 12px; margin-bottom: 0;">
+      <div class="code-hdr"><strong id="explain-orders-title">Deterministic View</strong><span class="delta-ok">0 LLM tokens</span></div>
+      <pre><code id="explain-orders-code" class="language-txt"></code></pre>
+    </div>
+  </section>
+
+  <!-- RECIPE 2: CODE RETRIEVAL WITHOUT ESCAPING -->
+  <section id="recipe-code">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px;">
+      <h2 class="scene" style="margin: 0;">02. CODE &amp; DOC SNIPPETS (<span class="accent">ZERO \n ESCAPING</span>)</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button class="copy-btn" type="button" data-explain="code" data-mode="text">Plain English (toText)</button>
+        <button class="copy-btn" type="button" data-explain="code" data-mode="md">Markdown (toMarkdown)</button>
+        <a class="copy-btn" href="/playground" data-handoff="code">Try in Playground &rarr;</a>
+      </div>
+    </div>
+    <p class="muted-copy" style="margin-bottom: 16px;">
+      Putting code inside JSON turns every line break into <code>\n</code> and escapes quotes as <code>\"</code>, which breaks code tokenizers. LeanT puts one leading space before raw lines so code stays untouched and easy to read.
+    </p>
+
+    <div class="diff-grid">
+      <div class="code-card" id="ex2JsonCard">
+        <div class="code-hdr">
+          <strong class="bad-lbl">Escaped JSON API Payload</strong>
+          <button class="copy-btn" data-copy-target="ex2JsonCard" type="button">Copy</button>
+        </div>
+        <pre><code id="ex2Json" class="language-json">{
+  "hits": [
+    {
+      "path": "auth/session.py",
+      "lines": [18, 19, 20],
+      "body": "def require_admin(user):\n    if user.role != \"admin\":\n        raise PermissionError(\"denied\")"
+    }
+  ]
+}</code></pre>
+      </div>
+
+      <div class="code-card" id="ex2LeantCard">
+        <div class="code-hdr">
+          <strong class="ok-lbl">LeanT Unescaped Code Wire</strong>
+          <button class="copy-btn" data-copy-target="ex2LeantCard" type="button">Copy</button>
+        </div>
+        <pre><code id="ex2Leant" class="language-leant">in auth/
+ok session.py:18,19,20
+ def require_admin(user):
+     if user.role != "admin":
+         raise PermissionError("denied")</code></pre>
+      </div>
+    </div>
+    <div id="explain-code" class="code-card" style="display: none; margin-top: 12px; margin-bottom: 0;">
+      <div class="code-hdr"><strong id="explain-code-title">Deterministic View</strong><span class="delta-ok">0 LLM tokens</span></div>
+      <pre><code id="explain-code-code" class="language-txt"></code></pre>
+    </div>
+  </section>
+
+  <!-- RECIPE 3: AGENT AUDIT CONTRACTS & SORRY GATES -->
+  <section id="recipe-audit">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px;">
+      <h2 class="scene" style="margin: 0;">03. VERIFIED CHECKLISTS &amp; <span class="accent">SORRY GATES</span></h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button class="copy-btn" type="button" data-explain="audit" data-mode="text">Plain English (toText)</button>
+        <button class="copy-btn" type="button" data-explain="audit" data-mode="md">Markdown Tasks (toMarkdown)</button>
+        <a class="copy-btn" href="/playground?mode=leant" data-handoff="audit">Try in Playground &rarr;</a>
+      </div>
+    </div>
+    <p class="muted-copy" style="margin-bottom: 16px;">
+      Free-text AI summaries make it easy to claim something works without checking. LeanT requires a proof label on every requirement (<code>by test:...</code> or <code>by ast</code>), while unverified steps must explicitly state <code>sorry</code>.
+    </p>
+
+    <div class="diff-grid">
+      <div class="code-card" id="ex3JsonCard">
+        <div class="code-hdr">
+          <strong class="bad-lbl">Unchecked Prose Report</strong>
+          <button class="copy-btn" data-copy-target="ex3JsonCard" type="button">Copy</button>
+        </div>
+        <pre><code class="language-txt">Review Notes:
+1. Refund totals are rounded cleanly to cents.
+2. Rate limits work on the checkout endpoint.
+3. Admin role check uses strict comparison.</code></pre>
+      </div>
+
+      <div class="code-card" id="ex3LeantCard">
+        <div class="code-hdr">
+          <strong class="ok-lbl">Machine-Linted LeanT Contract</strong>
+          <button class="copy-btn" data-copy-target="ex3LeantCard" type="button">Copy</button>
+        </div>
+        <pre><code id="ex3Leant" class="language-leant">pitfall Never round currency with float division
+inv admin_exact : strict equality used in require_admin | by ast
+req refund_cents : refund never exceeds payment total | by test:refund_math
+flow checkout_rate_limit : redis_counter -> HTTP 429 | sorry</code></pre>
+      </div>
+    </div>
+    <div id="explain-audit" class="code-card" style="display: none; margin-top: 12px; margin-bottom: 0;">
+      <div class="code-hdr"><strong id="explain-audit-title">Deterministic View</strong><span class="delta-ok">0 LLM tokens</span></div>
+      <pre><code id="explain-audit-code" class="language-txt"></code></pre>
+    </div>
+  </section>
+
+  <!-- RECIPE 4: HTTP NEGOTIATION -->
+  <section id="recipe-http">
+    <h2 class="scene">04. SERVE BOTH JSON &amp; LEANT FROM ONE ENDPOINT</h2>
+    <p class="muted-copy" style="margin-bottom: 16px;">
+      Browsers and existing integrations keep getting normal JSON. When an AI agent sends <code>Accept: text/vnd.leant</code>, the same route responds in LeanT.
+    </p>
+    <div class="diff-grid">
+      <div class="code-card" id="ex4Py">
+        <div class="code-hdr">
+          <span>FastAPI Route (<a href="/examples/fastapi_protocol.py">fastapi_protocol.py</a>)</span>
+          <button class="copy-btn" data-copy-target="ex4Py" type="button">Copy</button>
+        </div>
+        <pre><code class="language-py">from fastapi import FastAPI, Header, Response
+from leant import starlette_or_json_response
+
+app = FastAPI()
+
+@app.get("/v1/orders")
+async def list_orders(accept: str | None = Header(default=None)):
+    body, media_type, headers = starlette_or_json_response(
+        get_orders(), accept_header=accept
+    )
+    return Response(content=body, media_type=media_type, headers=headers)</code></pre>
+      </div>
+
+      <div class="code-card" id="ex4Curl">
+        <div class="code-hdr">
+          <span>Client Requests (Same URL, Different Header)</span>
+          <button class="copy-btn" data-copy-target="ex4Curl" type="button">Copy</button>
+        </div>
+        <pre><code class="language-bash"># Standard client receives application/json
+curl https://api.example.com/v1/orders
+
+# AI agent receives smaller text/vnd.leant
+curl -H "Accept: text/vnd.leant" https://api.example.com/v1/orders</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span><strong>XERJ &middot; LEANT</strong> &middot; Cookbook Examples &middot; Apache-2.0</span>
+      <a class="foot-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <span>Built on</span>
+        <img src="/lean-logo.svg" alt="Lean™" class="lean-logo-sm" width="54" height="20">
+      </a>
+    </div>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/playground">Playground</a>
+      <a href="/sdks">SDKs</a>
+      <a href="/spec">Spec</a>
+      <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>
+      <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/leant-ui.js"></script>
+<script type="module">
+import { toText, toMarkdown } from "/sdk/js/src/index.mjs";
+
+const HANDOFF = {
+  orders: {
+    mode: "json",
+    payload: document.getElementById("ex1Json").textContent,
+    wire: document.getElementById("ex1Leant").textContent
+  },
+  code: {
+    mode: "json",
+    payload: document.getElementById("ex2Json").textContent,
+    wire: document.getElementById("ex2Leant").textContent
+  },
+  audit: {
+    mode: "leant",
+    payload: document.getElementById("ex3Leant").textContent,
+    wire: document.getElementById("ex3Leant").textContent
+  }
+};
+
+document.querySelectorAll("[data-explain]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-explain");
+    const mode = btn.getAttribute("data-mode") || "text";
+    const box = document.getElementById("explain-" + key);
+    const title = document.getElementById("explain-" + key + "-title");
+    const code = document.getElementById("explain-" + key + "-code");
+    const activeMode = box.getAttribute("data-open-mode");
+    const groupBtns = document.querySelectorAll(`[data-explain="${key}"]`);
+
+    if (box.style.display !== "none" && activeMode === mode) {
+      box.style.display = "none";
+      box.removeAttribute("data-open-mode");
+      groupBtns.forEach(b => b.classList.remove("active"));
+      return;
+    }
+
+    const rawOut = mode === "md" ? toMarkdown(HANDOFF[key].wire) : toText(HANDOFF[key].wire);
+    title.textContent = mode === "md"
+      ? "Deterministic GitHub-Flavored Markdown (toMarkdown)"
+      : "Deterministic Plain English (toText)";
+    code.className = mode === "md" ? "language-markdown" : "language-txt";
+    code.setAttribute("data-raw", rawOut);
+    LeantUI.highlightAllBlocks(box);
+    box.style.display = "block";
+    box.setAttribute("data-open-mode", mode);
+    groupBtns.forEach(b => b.classList.toggle("active", b === btn));
+  });
+});
+
+document.querySelectorAll("[data-handoff]").forEach(link => {
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const key = link.getAttribute("data-handoff");
+    try { sessionStorage.setItem("leant.handoff", HANDOFF[key].payload); } catch (_) {}
+    window.location.href = "/playground?mode=" + encodeURIComponent(HANDOFF[key].mode);
+  });
+});
+
+LeantUI.initChrome("examples");
+</script>
+</body>
+</html>

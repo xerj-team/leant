@@ -1,0 +1,40 @@
+{
+  "query": "verify_jwt",
+  "mode": "deep | 4 hits",
+  "ctx": {
+    "src/auth/": "JWT verification, key rotation, and session revocation",
+    "src/db/": "PostgreSQL session lookup and token blocklist"
+  },
+  "hits": [
+    {
+      "path": "src/auth/jwt.rs",
+      "lines": [42, 43, 44],
+      "kind": "fn",
+      "score": 0.94,
+      "body": "pub fn verify_jwt(token: &str, key: &DecodingKey) -> Result<Claims, AuthErr> {\n    let mut val = Validation::new(Algorithm::EdDSA);\n    decode::<Claims>(token, key, &val).map(|d| d.claims)\n}"
+    },
+    {
+      "path": "src/auth/middleware.rs",
+      "lines": [88, 89],
+      "kind": "fn",
+      "score": 0.88,
+      "body": "let claims = verify_jwt(bearer, &state.jwt_key)?;\nif state.blocklist.contains(&claims.jti).await? { return Err(AuthErr::Revoked); }"
+    },
+    {
+      "path": "src/auth/keys.rs",
+      "lines": [15],
+      "kind": "fn",
+      "score": 0.61,
+      "body": "pub fn current_decoding_key(&self) -> &DecodingKey { &self.active }"
+    },
+    {
+      "path": "src/db/sessions.rs",
+      "lines": [120],
+      "kind": "fn",
+      "score": 0.31,
+      "weak": true,
+      "note": "legacy HS256 fallback fixture",
+      "body": "pub async fn cleanup_expired(pool: &PgPool) -> Result<u64, sqlx::Error> { Ok(0) }"
+    }
+  ]
+}

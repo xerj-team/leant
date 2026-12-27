@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#181818"/>
+  <rect x="0" y="0" width="1200" height="5" fill="#3b94ff"/>
+
+  <text x="80" y="102" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="22" fill="#90a4ae" letter-spacing="3.5">XERJ  ·  LEANT v1.0  ·  EXTENDED LEAN</text>
+  <line x1="80" y1="130" x2="1120" y2="130" stroke="#333333" stroke-width="1"/>
+
+  <text x="80" y="256" font-family="'Lato', 'Liberation Sans', sans-serif" font-weight="900" font-size="84" fill="#eeeeee">EXTENDED LEAN.</text>
+  <text x="80" y="346" font-family="'Lato', 'Liberation Sans', sans-serif" font-weight="900" font-size="84" fill="#eeeeee"><tspan fill="#3b94ff">14.8x</tspan> FEWER TOKENS.</text>
+  <text x="80" y="408" font-family="'Lato', sans-serif" font-size="26" fill="#90a4ae">Extended Lean data protocol: meaning, proof checks, 0.0% drift.</text>
+
+  <g transform="translate(80, 470)">
+    <rect x="0" y="0" width="1040" height="186" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+    <text x="28" y="42" font-family="'Liberation Mono', monospace" font-weight="700" font-size="18" fill="#f87171">JSON · ESCAPED \n · REPEATED KEYS · 0/4 ON 75% CUT</text>
+    <text x="28" y="88" font-family="'Liberation Mono', monospace" font-size="21" fill="#90a4ae">{"hits":[{"path":"src/auth/jwt.rs","line":42,</text>
+    <text x="28" y="122" font-family="'Liberation Mono', monospace" font-size="21" fill="#90a4ae">  "body":"pub fn verify(t: &amp;str) {\n  ok(\"yes\");\n}"}]}</text>
+
+    <rect x="0" y="216" width="1040" height="260" fill="#1e1e1e" stroke="#333333" stroke-width="1"/>
+    <text x="28" y="258" font-family="'Liberation Mono', monospace" font-weight="700" font-size="18" fill="#4ec9b0">LEANT · PLAIN LINES · toText &amp; toMarkdown READY</text>
+    <text x="28" y="308" font-family="'Liberation Mono', monospace" font-size="22" fill="#6aadfe">in src/auth/</text>
+    <text x="28" y="344" font-family="'Liberation Mono', monospace" font-size="22" fill="#4ec9b0">ok jwt.rs:42 : fn #0.94</text>
+    <text x="28" y="380" font-family="'Liberation Mono', monospace" font-size="22" fill="#eeeeee"> pub fn verify(t: &amp;str) { ok("yes"); }</text>
+    <text x="28" y="418" font-family="'Liberation Mono', monospace" font-size="20" fill="#c586c0">req auth : blocklist checked | by test:jwt</text>
+  </g>
+
+  <line x1="80" y1="996" x2="1120" y2="996" stroke="#333333" stroke-width="1"/>
+  <text x="80" y="1062" font-family="'Lato', sans-serif" font-weight="900" font-size="44" fill="#3b94ff">14.8x</text>
+  <text x="80" y="1098" font-family="'Liberation Mono', monospace" font-size="16" fill="#90a4ae">WIRE TOKENS (-93.3%)</text>
+
+  <line x1="430" y1="1014" x2="430" y2="1110" stroke="#333333" stroke-width="1"/>
+  <text x="460" y="1062" font-family="'Lato', sans-serif" font-weight="900" font-size="44" fill="#eeeeee">0.0%</text>
+  <text x="460" y="1098" font-family="'Liberation Mono', monospace" font-size="16" fill="#90a4ae">BPE ESCAPE SPLIT</text>
+
+  <line x1="780" y1="1014" x2="780" y2="1110" stroke="#333333" stroke-width="1"/>
+  <text x="810" y="1062" font-family="'Lato', sans-serif" font-weight="900" font-size="44" fill="#eeeeee">4.1x</text>
+  <text x="810" y="1098" font-family="'Liberation Mono', monospace" font-size="16" fill="#90a4ae">E2E AGENT TOKENS</text>
+
+  <text x="80" y="1164" font-family="'Liberation Mono', monospace" font-size="17" fill="#90a4ae">leant.org  ·  github.com/xerj-team/leant  ·  Apache-2.0</text>
+</svg>

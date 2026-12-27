@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+target/
+build/
+.wrangler/
+*.log
+.DS_Store

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "leant-code-search": {
+      "command": "node",
+      "args": ["./examples/mcp_server.mjs"],
+      "env": {
+        "LEANT_FORMAT": "leant/1.0"
+      }
+    }
+  }
+}

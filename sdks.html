@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDKs, CLI, Registry Packages &amp; README | LeanT</title>
+<meta name="description" content="Zero-dependency LeanT v1.0 SDKs for Python (PyPI leant), Rust (crates.io leant), Go (pkg.go.dev), JavaScript/TypeScript (@xerj/leant), and CLI, plus deterministic toText and toMarkdown serializers.">
+<link rel="canonical" href="https://leant.org/sdks">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XERJ · LEANT">
+<meta property="og:title" content="SDKs, CLI, Registry Packages &amp; README | LeanT">
+<meta property="og:description" content="Install leant from PyPI, crates.io, Go modules, or JS/TS dist archives, inspect the unified converter matrix, and browse the repository README and benchmark figures.">
+<meta property="og:url" content="https://leant.org/sdks">
+<meta property="og:image" content="https://leant.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SDKs, CLI, Registry Packages &amp; README | LeanT">
+<meta name="twitter:description" content="Zero-dependency LeanT v1.0 SDKs on PyPI, crates.io, pkg.go.dev, and JS/TS ESM + CLI with toText &amp; toMarkdown.">
+<meta name="twitter:image" content="https://leant.org/og-twitter.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a href="/" class="brand">LEAN<span class="acc">T</span></a>
+  <span class="nav-links">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/benchmarks" data-nav="benchmarks">Benchmarks</a>
+    <a href="/playground" data-nav="playground">Playground</a>
+    <a href="/sdks" data-nav="sdks">SDKs</a>
+    <a href="/examples" data-nav="examples">Examples</a>
+    <a href="/spec" data-nav="spec">Spec</a>
+  </span>
+  <span class="spacer"></span>
+  <span class="nav-right">
+    <a class="nav-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)"><img src="/lean-logo.svg" alt="Lean™" class="lean-logo-nav" width="54" height="20"></a>
+    <a class="nav-stars" href="https://github.com/xerj-team/leant" target="_blank" rel="noopener" aria-label="LeanT on GitHub"><svg class="gh-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span><span class="nav-star-sep" aria-hidden="true"><svg class="star-ico" viewBox="0 0 16 16" width="11" height="11"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg></span><span class="nav-stars-n" data-gh-stars="0">0</span></a>
+    <span class="theme-switch" aria-label="Theme">
+      <button type="button" data-theme="day">Day</button><span>&middot;</span><button type="button" data-theme="night">Night</button>
+    </span>
+  </span>
+</nav>
+
+<main>
+  <!-- 1. PACKAGE REGISTRIES & ZERO-DEP INSTALL CARDS -->
+  <section>
+    <h1 class="page-title">SDKS, PACKAGES &amp; <span class="accent">README</span></h1>
+    <p class="muted-copy">
+      Official zero-dependency <strong>LeanT v1.0</strong> SDKs implementing identical line grammar, JSON/CSV/YAML/XML converters, HTTP negotiation, and deterministic <code>toText</code> + <code>toMarkdown</code> serialization. Identical package docs and figures live in <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener"><code>xerj-team/leant</code></a>.
+    </p>
+
+    <div class="grid-2" style="margin-bottom: 24px;">
+      <div class="code-card" id="pkgPy" style="margin-bottom: 0;">
+        <div class="code-hdr">
+          <span><strong>Python (&ge;3.10)</strong> &middot; <a href="https://pypi.org/project/leant/" target="_blank" rel="noopener" class="ok-lbl">PyPI leant v1.0.0</a></span>
+          <button class="copy-btn" data-copy-target="pkgPyCmd" type="button">Copy pip</button>
+        </div>
+        <div class="code-note">
+          FastAPI, Starlette, Flask, Django, <code>iter_parse</code>, <code>to_text</code>, <code>to_markdown</code>, and <code>leant</code> CLI. Links: <a href="https://pypi.org/project/leant/" target="_blank" rel="noopener">PyPI</a> &middot; <a href="/sdk/py/README.md">README</a> &middot; <a href="/sdk/py/leant/codec.py">source</a> &middot; <a href="/dist/leant-py-1.0.0.tar.gz">.tar.gz</a>
+        </div>
+        <pre><code id="pkgPyCmd" class="language-bash">pip install leant</code></pre>
+      </div>
+
+      <div class="code-card" id="pkgRs" style="margin-bottom: 0;">
+        <div class="code-hdr">
+          <span><strong>Rust (Pure std &amp; wasm32)</strong> &middot; <a href="https://crates.io/crates/leant" target="_blank" rel="noopener" class="ok-lbl">crates.io leant v1.0.0</a></span>
+          <button class="copy-btn" data-copy-target="pkgRsCmd" type="button">Copy cargo</button>
+        </div>
+        <div class="code-note">
+          Zero crate dependencies. Powers <code>rflx</code> &amp; Cloudflare WASM Edge Hub. Links: <a href="https://crates.io/crates/leant" target="_blank" rel="noopener">crates.io</a> &middot; <a href="/sdk/rs/README.md">README</a> &middot; <a href="/sdk/rs/src/lib.rs">source</a> &middot; <a href="/dist/leant-rs-1.0.0.tar.gz">.tar.gz</a>
+        </div>
+        <pre><code id="pkgRsCmd" class="language-bash">cargo add leant</code></pre>
+      </div>
+
+      <div class="code-card" id="pkgGo" style="margin-bottom: 0;">
+        <div class="code-hdr">
+          <span><strong>Go (1.21+ stdlib)</strong> &middot; <a href="https://pkg.go.dev/github.com/xerj-team/leant/sdk/go@v1.0.0" target="_blank" rel="noopener" class="ok-lbl">pkg.go.dev v1.0.0</a></span>
+          <button class="copy-btn" data-copy-target="pkgGoCmd" type="button">Copy go get</button>
+        </div>
+        <div class="code-note">
+          Pure Go stdlib (<code>Encode</code>, <code>DecodeReader</code>, <code>ToText</code>, <code>ToMarkdown</code>, <code>FromCSV</code>, <code>NegotiateHTTP</code>). Links: <a href="https://pkg.go.dev/github.com/xerj-team/leant/sdk/go@v1.0.0" target="_blank" rel="noopener">pkg.go.dev</a> &middot; <a href="/sdk/go/go.mod">go.mod</a> &middot; <a href="/sdk/go/leant.go">source</a> &middot; <a href="/dist/leant-go-1.0.0.tar.gz">.tar.gz</a>
+        </div>
+        <pre><code id="pkgGoCmd" class="language-bash"><!--email_off-->go get github.com/xerj-team/leant/sdk/go<span>@</span>v1.0.0<!--/email_off--></code></pre>
+      </div>
+
+      <div class="code-card" id="pkgJs" style="margin-bottom: 0;">
+        <div class="code-hdr">
+          <span><strong>JS / TS (Node &ge;18, Edge, Browser)</strong> &middot; <span>@xerj/leant v1.0.0</span></span>
+          <button class="copy-btn" data-copy-target="pkgJsCmd" type="button">Copy npm</button>
+        </div>
+        <div class="code-note">
+          Direct ESM &amp; SHA-256 package archive (npm registry release pending 2FA unlock on <code>xerj</code> scope). Links: <a href="/sdk/js/README.md">README</a> &middot; <a href="/sdk/js/src/index.mjs">index.mjs</a> &middot; <a href="/sdk/js/src/index.d.ts">d.ts</a> &middot; <a href="/dist/leant-js-1.0.0.tar.gz">.tar.gz</a>
+        </div>
+        <pre><code id="pkgJsCmd" class="language-bash">npm install https://leant.org/dist/leant-js-1.0.0.tar.gz</code></pre>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="SDK Language Selector">
+      <button class="tab-btn active" type="button" data-sdk-tab="py">Python 3.10+ / FastAPI</button>
+      <button class="tab-btn" type="button" data-sdk-tab="rs">Rust Crate</button>
+      <button class="tab-btn" type="button" data-sdk-tab="go">Go Module</button>
+      <button class="tab-btn" type="button" data-sdk-tab="js">JS / TS / Browser</button>
+      <button class="tab-btn" type="button" data-sdk-tab="cli">Universal CLI &amp; Checksums</button>
+    </div>
+
+    <div class="code-card" id="sdkCard">
+      <div class="code-hdr">
+        <strong id="sdkHdrTitle">Python 3.10+ / FastAPI: leant</strong>
+        <button class="copy-btn" data-copy-target="sdkCard" type="button">Copy Snippet</button>
+      </div>
+      <pre><code id="sdkCode" class="language-py"></code></pre>
+    </div>
+  </section>
+
+  <!-- 2. SYNCHRONIZED GITHUB README & ARCHITECTURE OVERVIEW -->
+  <section>
+    <div class="sec-head" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
+      <h2 class="scene" style="margin: 0;">REPOSITORY README &amp; FIGURES (<span class="accent">SYNCED WITH GITHUB</span>)</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--font-mono); font-size: 12px;">
+        <a href="/README.md">View Raw /README.md</a>
+        <a href="/index.md">View /index.md</a>
+        <a href="https://github.com/xerj-team/leant#readme" target="_blank" rel="noopener">Open on GitHub &rarr;</a>
+      </div>
+    </div>
+    <p class="muted-copy" style="margin-top: 10px;">
+      The website and <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener"><code>github.com/xerj-team/leant</code></a> share the same overview graphics, benchmark charts, and full <code>README.md</code>.
+    </p>
+
+    <div style="margin: 18px 0 22px;">
+      <img id="imgHeroSvg" src="/assets/hero-light.svg" alt="Meet LeanT comparison banner and headline KPI metrics" style="width: 100%; height: auto; display: block;">
+    </div>
+
+    <div style="margin: 0 0 24px;">
+      <img id="imgArchSvg" src="/assets/architecture-light.svg" alt="LeanT syntax extensions built on Lean 4 plus toText and toMarkdown pipeline" style="width: 100%; height: auto; display: block;">
+    </div>
+
+    <div class="code-card" id="readmeMirrorCard">
+      <div class="code-hdr">
+        <strong>Synced Repository <code>README.md</code> (<code>GET /README.md</code>)</strong>
+        <span>
+          <button class="copy-btn" id="btnToggleReadme" type="button" style="margin-right: 6px;">Expand Full README.md</button>
+          <button class="copy-btn" data-copy-target="readmePre" type="button">Copy README.md</button>
+        </span>
+      </div>
+      <pre id="readmePre" style="max-height: 280px; overflow: auto;"><code id="readmeRawCode">Loading /README.md...</code></pre>
+    </div>
+  </section>
+
+  <!-- 3. UNIFIED CONVERTER MATRIX -->
+  <section>
+    <h2 class="scene">UNIFIED CONVERTER MATRIX</h2>
+    <p class="scroll-hint">Swipe matrix sideways for Python &amp; CLI equivalents &rarr;</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Conversion / Adapter</th>
+            <th>Python (<code>leant</code>)</th>
+            <th>JS (<code>@xerj/leant</code>)</th>
+            <th>Rust / Go</th>
+            <th>CLI Command</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>JSON API &harr; LeanT</td><td><code>from_json</code> / <code>to_json</code></td><td><code>fromJson</code> / <code>toJson</code></td><td><code>encode</code> / <code>decode</code></td><td><code>json2leant</code> / <code>leant2json</code></td></tr>
+          <tr><td>LeanT &rarr; Human Text</td><td><code>to_text</code></td><td><code>toText</code></td><td><code>to_text</code> / <code>ToText</code></td><td><code>leant2text</code></td></tr>
+          <tr><td>LeanT &rarr; Markdown (GFM)</td><td><code>to_markdown</code></td><td><code>toMarkdown</code></td><td><code>to_markdown</code> / <code>ToMarkdown</code></td><td><code>leant2md</code></td></tr>
+          <tr><td>NDJSON / JSONL &rarr; LeanT</td><td><code>from_jsonl</code></td><td><code>fromJsonl</code></td><td>Line stream parse</td><td><code>jsonl2leant</code></td></tr>
+          <tr><td>CSV / SQL Table &rarr; LeanT</td><td><code>from_csv</code> / <code>from_tsv</code></td><td><code>fromCsv</code> / <code>fromTsv</code></td><td><code>from_csv</code> / <code>FromCSV</code></td><td><code>csv2leant</code> / <code>tsv2leant</code></td></tr>
+          <tr><td>YAML / XML &rarr; LeanT</td><td><code>from_yaml_simple</code> / <code>from_xml_simple</code></td><td><code>fromYamlSimple</code> / <code>fromXmlSimple</code></td><td>Via JSON</td><td><code>yaml2leant</code> / <code>xml2leant</code></td></tr>
+          <tr><td>Tool Schema &amp; Call Frame</td><td><code>schema_to_prompt</code>, <code>tool_call_to_leant</code></td><td><code>schemaToLeantPrompt</code>, <code>toolCallToLeant</code></td><td>Schema wire</td><td><code>schema2prompt</code></td></tr>
+          <tr><td>HTTP <code>Accept: text/vnd.leant</code></td><td><code>http_negotiate</code>, <code>starlette_or_json_response</code></td><td><code>httpNegotiate</code></td><td><code>prefers_leant</code> / <code>NegotiateHTTP</code></td><td>n/a</td></tr>
+          <tr><td>Validator &amp; Slicer</td><td><code>decode</code>, <code>slice_truncation_benchmark</code></td><td><code>decode</code>, <code>sliceTruncationBenchmark</code></td><td><code>decode</code> / <code>DecodeReader</code></td><td><code>lint</code>, <code>bench</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <span><strong>XERJ &middot; LEANT</strong> &middot; SDKs, Packages &amp; README &middot; Apache-2.0</span>
+      <a class="foot-lean" href="https://lean-lang.org/" target="_blank" rel="noopener" title="Official Lean website (lean-lang.org)">
+        <span>Built on</span>
+        <img src="/lean-logo.svg" alt="Lean™" class="lean-logo-sm" width="54" height="20">
+      </a>
+    </div>
+    <div class="foot-links">
+      <a href="/">Overview</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/playground">Playground</a>
+      <a href="/examples">Examples</a>
+      <a href="/spec">Spec</a>
+      <a href="https://lean-lang.org/" target="_blank" rel="noopener">Lean</a>
+      <a href="https://github.com/xerj-team/leant" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/leant-ui.js"></script>
+<script>
+(function () {
+  var SNIPPETS = {
+    py: {
+      title: "Python 3.10+ / FastAPI / Starlette: leant (PyPI)",
+      lang: "language-py",
+      code: '# pip install leant\nfrom leant import (\n    LeantRecord, encode, decode, to_text, to_markdown,\n    starlette_or_json_response,\n)\n\nrecords = [LeantRecord(loc="src/auth/jwt.rs", lines=[42], kind="fn", score=0.94, text="pub fn verify_jwt() {}")]\nwire = encode(records, ctx={"src/auth/": "JWT EdDSA verification"})\nprint(to_text(wire))      # plain English for UI / logs (0 LLM cost)\nprint(to_markdown(wire))  # GFM table, fenced code & checkboxes\n\nbody, media_type, headers = starlette_or_json_response(\n    records, accept_header=request.headers.get("accept"),\n)'
+    },
+    rs: {
+      title: "Rust Crate (Zero Dependencies): leant (crates.io)",
+      lang: "language-rs",
+      code: '// cargo add leant\nuse leant::{Record, encode, decode, to_markdown, to_text};\n\nlet recs = [Record {\n    loc: "src/auth/jwt.rs", lines: &[42, 43],\n    kind: Some("fn"), score: Some(0.94), weak: false, note: None,\n    text: Some("pub fn verify_jwt(tok: &str) -> Result<Claims, Err> { Ok(claims) }"),\n    ..Record::new("")\n}];\nlet wire = encode(&recs, "verify_jwt", "zero-hits", Some("api"));\nassert_eq!(decode(&wire).records[0].resolved_loc, "src/auth/jwt.rs");\nprintln!("{}", to_text(&wire));\nprintln!("{}", to_markdown(&wire));'
+    },
+    go: {
+      title: "Go Stdlib Module: github.com/xerj-team/leant/sdk/go (pkg.go.dev)",
+      lang: "language-go",
+      code: '// go get github.com/xerj-team/leant/sdk/go\x40v1.0.0\npackage main\n\nimport (\n\t"fmt"\n\t"github.com/xerj-team/leant/sdk/go"\n)\n\nfunc main() {\n\tsc := 0.94\n\twire := leant.Encode([]leant.Record{{\n\t\tLoc: "src/auth/jwt.go", Lines: []int{42}, Kind: "fn", Score: &sc,\n\t\tText: "func VerifyJWT() bool { return true }",\n\t}}, "verify_jwt", "zero-hits", "api")\n\tfmt.Println(leant.ToText(wire))\n\tfmt.Println(leant.ToMarkdown(wire))\n}'
+    },
+    js: {
+      title: "JavaScript / TypeScript / Edge Workers: @xerj/leant",
+      lang: "language-js",
+      code: '// npm install https://leant.org/dist/leant-js-1.0.0.tar.gz\nimport {\n  encode, decode, toText, toMarkdown, fromJson, fromCsv,\n  schemaToLeantPrompt, httpNegotiate,\n} from "@xerj/leant";\n\nconst wire = fromJson(apiPayload);\nconst humanSummary = toText(wire);   // plain English (0 LLM cost)\nconst mdReport = toMarkdown(wire);   // GFM tables & fenced code\nconst tableWire = fromCsv("id,status\\nsvc_1,healthy\\nsvc_2,degraded");\nconst schemaPrompt = schemaToLeantPrompt(openAiToolSchema, "code_search");\nconst fmt = httpNegotiate(request.headers.get("accept"));'
+    },
+    cli: {
+      title: "Cross-Platform CLI & SHA-256 Verified Archives",
+      lang: "language-bash",
+      code: 'pip install leant\ncat metrics.csv | leant csv2leant -\ncat trace.leant | leant leant2text -\ncat trace.leant | leant leant2md -\n\ncurl -sSLO https://leant.org/dist/leant-examples-1.0.0.tar.gz\ncurl -sSLO https://leant.org/dist/SHA256SUMS\nsha256sum -c --ignore-missing SHA256SUMS\n\ncat api_response.json | node sdk/js/bin/leant.mjs json2leant -\ncat tool_schema.json | node sdk/js/bin/leant.mjs schema2prompt - code_search'
+    }
+  };
+
+  function setSdk(key) {
+    var s = SNIPPETS[key];
+    document.getElementById("sdkHdrTitle").textContent = s.title;
+    var el = document.getElementById("sdkCode");
+    el.className = s.lang;
+    el.setAttribute("data-raw", s.code);
+    document.querySelectorAll("[data-sdk-tab]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-sdk-tab") === key);
+    });
+    LeantUI.highlightAllBlocks(document.getElementById("sdkCard"));
+  }
+  document.querySelectorAll("[data-sdk-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { setSdk(b.getAttribute("data-sdk-tab")); });
+  });
+
+  function syncThemeSvgImages() {
+    var night = document.documentElement.getAttribute("data-theme") === "night";
+    var suffix = night ? "dark" : "light";
+    var hero = document.getElementById("imgHeroSvg");
+    var arch = document.getElementById("imgArchSvg");
+    if (hero) hero.src = "/assets/hero-" + suffix + ".svg";
+    if (arch) arch.src = "/assets/architecture-" + suffix + ".svg";
+  }
+
+  document.querySelectorAll("button[data-theme]").forEach(function (btn) {
+    btn.addEventListener("click", function () { setTimeout(syncThemeSvgImages, 0); });
+  });
+
+  var readmeExpanded = false;
+  document.getElementById("btnToggleReadme").addEventListener("click", function () {
+    readmeExpanded = !readmeExpanded;
+    document.getElementById("readmePre").style.maxHeight = readmeExpanded ? "none" : "280px";
+    this.textContent = readmeExpanded ? "Collapse README.md" : "Expand Full README.md";
+  });
+
+  fetch("/README.md")
+    .then(function (r) { return r.ok ? r.text() : null; })
+    .then(function (txt) {
+      if (txt) document.getElementById("readmeRawCode").textContent = txt;
+    })
+    .catch(function () {});
+
+  LeantUI.initChrome("sdks");
+  syncThemeSvgImages();
+  setSdk("py");
+})();
+</script>
+</body>
+</html>

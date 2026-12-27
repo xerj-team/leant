@@ -1,8 +1,18 @@
 // Cloudflare Pages edge router for leant.org
+const ALIAS_HOSTS = new Set([
+  "www.leant.org",
+  "leant.xerj.org",
+  "lean-t.xerj.org",
+  "leane.xerj.org",
+  "lean-e.xerj.org",
+  "lean.xerj.org",
+  "xerj-lean-e.pages.dev",
+]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "www.leant.org" || url.hostname === "leant.xerj.org") {
+    if (ALIAS_HOSTS.has(url.hostname)) {
       url.hostname = "leant.org";
       url.protocol = "https:";
       url.port = "";
